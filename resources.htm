@@ -1,1 +1,990 @@
 
+
+<!-- ==========================================
+     TEACHING RESOURCES SECTION
+     Farhat Hasan Academic Website
+     ========================================== -->
+
+<section class="tr-page" id="teaching-resources">
+
+<style>
+/* ---------- THEME ---------- */
+.tr-page {
+  --tr-navy: #263b50;
+  --tr-navy-light: #354f67;
+  --tr-gold: #b18a50;
+  --tr-cream: #f6f2ea;
+  --tr-white: #ffffff;
+  --tr-text: #394653;
+  --tr-muted: #78818a;
+  --tr-border: #e8e1d5;
+  --tr-sage: #e5eee8;
+  --tr-blue: #e8edf3;
+
+  font-family: inherit;
+  color: var(--tr-text);
+  background: var(--tr-cream);
+  padding: 65px 20px 80px;
+}
+
+.tr-page * {
+  box-sizing: border-box;
+}
+
+.tr-container {
+  max-width: 1150px;
+  margin: auto;
+}
+
+/* ---------- INTRO ---------- */
+
+.tr-hero {
+  text-align: center;
+  padding: 45px 20px 55px;
+  position: relative;
+}
+
+.tr-eyebrow {
+  color: var(--tr-gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.tr-hero h1 {
+  color: var(--tr-navy);
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 5vw, 52px);
+  margin: 16px 0;
+  font-weight: 500;
+}
+
+.tr-hero p {
+  color: var(--tr-muted);
+  font-size: 16px;
+  line-height: 1.8;
+  max-width: 680px;
+  margin: 0 auto 25px;
+}
+
+.tr-hero-line {
+  width: 65px;
+  height: 3px;
+  background: var(--tr-gold);
+  margin: 25px auto;
+}
+
+/* ---------- CLASS SELECTOR ---------- */
+
+.tr-class-selector {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin: 10px 0 40px;
+  flex-wrap: wrap;
+}
+
+.tr-class-btn {
+  border: 1px solid var(--tr-border);
+  background: var(--tr-white);
+  color: var(--tr-navy);
+  padding: 13px 30px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: .25s ease;
+}
+
+.tr-class-btn:hover,
+.tr-class-btn.active {
+  background: var(--tr-navy);
+  color: white;
+  border-color: var(--tr-navy);
+}
+
+/* ---------- RESOURCE TYPES ---------- */
+
+.tr-types {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 15px;
+  margin-bottom: 65px;
+}
+
+.tr-type-card {
+  background: white;
+  border: 1px solid var(--tr-border);
+  padding: 23px 14px;
+  border-radius: 9px;
+  text-align: center;
+  transition: .25s;
+}
+
+.tr-type-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(38,59,80,.08);
+}
+
+.tr-type-icon {
+  font-size: 27px;
+  margin-bottom: 12px;
+}
+
+.tr-type-card h3 {
+  color: var(--tr-navy);
+  font-size: 14px;
+  margin: 0 0 7px;
+}
+
+.tr-type-card p {
+  color: var(--tr-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ---------- CHAPTER SECTION ---------- */
+
+.tr-section-heading {
+  margin-bottom: 25px;
+}
+
+.tr-section-heading span {
+  color: var(--tr-gold);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tr-section-heading h2 {
+  color: var(--tr-navy);
+  font-family: Georgia, serif;
+  font-size: 31px;
+  font-weight: 500;
+  margin: 10px 0;
+}
+
+.tr-section-heading p {
+  color: var(--tr-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ---------- FILTER ---------- */
+
+.tr-filter-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.tr-filter {
+  padding: 9px 17px;
+  border: 1px solid var(--tr-border);
+  border-radius: 30px;
+  background: white;
+  color: var(--tr-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tr-filter.active,
+.tr-filter:hover {
+  background: var(--tr-navy);
+  color: white;
+}
+
+/* ---------- CHAPTER CARDS ---------- */
+
+.tr-chapter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.tr-chapter-card {
+  background: white;
+  border: 1px solid var(--tr-border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: .25s ease;
+}
+
+.tr-chapter-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(38,59,80,.09);
+}
+
+.tr-card-top {
+  background: var(--tr-blue);
+  padding: 20px 22px;
+  min-height: 120px;
+  position: relative;
+}
+
+.tr-chapter-card:nth-child(3n+2) .tr-card-top {
+  background: var(--tr-sage);
+}
+
+.tr-chapter-card:nth-child(3n) .tr-card-top {
+  background: #f2e9dc;
+}
+
+.tr-chapter-number {
+  color: var(--tr-gold);
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.tr-card-top h3 {
+  color: var(--tr-navy);
+  font-family: Georgia, serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.4;
+  margin: 12px 0 0;
+}
+
+.tr-card-body {
+  padding: 20px 22px 23px;
+}
+
+.tr-card-body p {
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--tr-muted);
+  min-height: 42px;
+  margin: 0 0 18px;
+}
+
+.tr-resource-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.tr-resource-link {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  text-decoration: none;
+  color: var(--tr-navy);
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--tr-border);
+  border-radius: 5px;
+  padding: 10px 8px;
+  transition: .2s;
+}
+
+.tr-resource-link:hover {
+  background: var(--tr-navy);
+  color: white;
+  border-color: var(--tr-navy);
+}
+
+.tr-resource-link.disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+/* ---------- CLASS PANELS ---------- */
+
+.tr-class-panel {
+  display: none;
+}
+
+.tr-class-panel.active {
+  display: block;
+  animation: trFade .35s ease;
+}
+
+@keyframes trFade {
+  from {opacity: 0; transform: translateY(8px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.tr-no-results {
+  display: none;
+  color: var(--tr-muted);
+  padding: 30px;
+  text-align: center;
+  background: white;
+  border-radius: 8px;
+}
+
+/* ---------- BOTTOM BANNER ---------- */
+
+.tr-bottom {
+  background: var(--tr-navy);
+  color: white;
+  text-align: center;
+  border-radius: 12px;
+  padding: 45px 20px;
+  margin-top: 75px;
+}
+
+.tr-bottom h2 {
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: 500;
+  margin: 0 0 12px;
+}
+
+.tr-bottom p {
+  color: #d6dde4;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 600px;
+  margin: auto;
+}
+
+/* ---------- RESPONSIVE ---------- */
+
+@media(max-width: 850px) {
+  .tr-chapter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tr-types {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media(max-width: 550px) {
+  .tr-page {
+    padding: 35px 14px 50px;
+  }
+  .tr-chapter-grid {
+    grid-template-columns: 1fr;
+  }
+  .tr-types {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .tr-hero {
+    padding: 30px 5px;
+  }
+  .tr-section-heading h2 {
+    font-size: 26px;
+  }
+}
+</style>
+
+<div class="tr-container">
+
+  <!-- INTRODUCTION -->
+  <header class="tr-hero">
+    <div class="tr-eyebrow">
+      Learn • Explore • Excel
+    </div>
+
+    <h1>Teaching Resources</h1>
+
+    <div class="tr-hero-line"></div>
+
+    <p>
+      Making Business Studies meaningful, engaging and
+      easier to understand. Explore carefully designed
+      learning resources for CBSE Class 11 and Class 12
+      students.
+    </p>
+  </header>
+
+  <!-- CLASS SELECTOR -->
+  <div class="tr-class-selector">
+    <button class="tr-class-btn active" data-class="11">
+      Class XI
+    </button>
+
+    <button class="tr-class-btn" data-class="12">
+      Class XII
+    </button>
+  </div>
+
+  <!-- RESOURCE TYPE INTRODUCTION -->
+  <div class="tr-types">
+
+    <div class="tr-type-card">
+      <div class="tr-type-icon">📚</div>
+      <h3>Chapter Notes</h3>
+      <p>Detailed explanations and examples</p>
+    </div>
+
+    <div class="tr-type-card">
+      <div class="tr-type-icon">🧠</div>
+      <h3>Mind Maps</h3>
+      <p>Visual learning and quick revision</p>
+    </div>
+
+    <div class="tr-type-card">
+      <div class="tr-type-icon">📊</div>
+      <h3>Presentations</h3>
+      <p>Classroom-ready PowerPoints</p>
+    </div>
+
+    <div class="tr-type-card">
+      <div class="tr-type-icon">✍️</div>
+      <h3>Practice</h3>
+      <p>Questions and exam preparation</p>
+    </div>
+
+    <div class="tr-type-card">
+      <div class="tr-type-icon">🎯</div>
+      <h3>Quizzes</h3>
+      <p>Interactive knowledge checks</p>
+    </div>
+
+  </div>
+
+  <!-- ===================================
+       CLASS 11
+       =================================== -->
+
+  <div class="tr-class-panel active" id="tr-class-11">
+
+    <div class="tr-section-heading">
+      <span>Senior Secondary • CBSE</span>
+      <h2>Class XI – Business Studies</h2>
+      <p>
+        Explore the foundations of business, forms of
+        organisation, business services, emerging modes
+        and other essential concepts.
+      </p>
+    </div>
+
+    <div class="tr-filter-bar">
+      <button class="tr-filter active" data-filter="all">All Resources</button>
+      <button class="tr-filter" data-filter="notes">Notes</button>
+      <button class="tr-filter" data-filter="ppt">PPT</button>
+      <button class="tr-filter" data-filter="mindmap">Mind Maps</button>
+      <button class="tr-filter" data-filter="questions">Questions</button>
+      <button class="tr-filter" data-filter="quiz">Quizzes</button>
+    </div>
+
+    <div class="tr-chapter-grid">
+
+      <!-- CHAPTER 1 -->
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 01</div>
+          <h3>Nature and Purpose of Business</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Understand business activities, economic and non-economic activities, objectives and classification of business.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class11/chapter1-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class11/chapter1-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class11/chapter1-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class11/chapter1-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class11/chapter1-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 2 -->
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 02</div>
+          <h3>Forms of Business Organisations</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Explore sole proprietorship, partnership, company, cooperative societies and their features.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class11/chapter2-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class11/chapter2-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class11/chapter2-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class11/chapter2-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class11/chapter2-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 3 -->
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 03</div>
+          <h3>Private, Public and Global Enterprises</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Learn about public and private sector enterprises, departmental undertakings, statutory corporations and MNCs.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class11/chapter3-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class11/chapter3-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class11/chapter3-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class11/chapter3-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class11/chapter3-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 4 -->
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 04</div>
+          <h3>Business Services</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Discover banking, insurance, communication and other services supporting business activities.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class11/chapter4-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class11/chapter4-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class11/chapter4-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class11/chapter4-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class11/chapter4-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 5 -->
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 05</div>
+          <h3>Emerging Modes of Business</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Explore e-business, online transactions, outsourcing and emerging business practices.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class11/chapter5-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class11/chapter5-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class11/chapter5-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class11/chapter5-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class11/chapter5-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 6 -->
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 06</div>
+          <h3>Social Responsibility of Business</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Understand social responsibility, business ethics and environmental protection.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class11/chapter6-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class11/chapter6-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class11/chapter6-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class11/chapter6-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class11/chapter6-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 7 -->
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 07</div>
+          <h3>Formation of a Company</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Study promotion, incorporation and commencement of business.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class11/chapter7-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class11/chapter7-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class11/chapter7-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class11/chapter7-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class11/chapter7-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 8 -->
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 08</div>
+          <h3>Sources of Business Finance</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Compare owners' funds, borrowed funds, equity, preference shares and debentures.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class11/chapter8-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class11/chapter8-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class11/chapter8-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class11/chapter8-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class11/chapter8-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 9 -->
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 09</div>
+          <h3>Small Business and Entrepreneurship</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Learn the role of small businesses, entrepreneurship and government support.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class11/chapter9-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class11/chapter9-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class11/chapter9-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class11/chapter9-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class11/chapter9-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 10 -->
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 10</div>
+          <h3>Internal Trade</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Understand wholesale trade, retail trade and the different types of retailers.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class11/chapter10-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class11/chapter10-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class11/chapter10-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class11/chapter10-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class11/chapter10-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- CHAPTER 11 -->
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 11</div>
+          <h3>International Business</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Explore international trade, export-import procedures and global business.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class11/chapter11-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class11/chapter11-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class11/chapter11-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class11/chapter11-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class11/chapter11-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+    <p class="tr-no-results">No resources found for this category.</p>
+  </div>
+
+  <!-- ===================================
+       CLASS 12
+       =================================== -->
+
+  <div class="tr-class-panel" id="tr-class-12">
+
+    <div class="tr-section-heading">
+      <span>Senior Secondary • CBSE</span>
+      <h2>Class XII – Business Studies</h2>
+      <p>
+        Develop a deeper understanding of management,
+        business environment, marketing, finance and
+        other important business concepts.
+      </p>
+    </div>
+
+    <div class="tr-filter-bar">
+      <button class="tr-filter active" data-filter="all">All Resources</button>
+      <button class="tr-filter" data-filter="notes">Notes</button>
+      <button class="tr-filter" data-filter="ppt">PPT</button>
+      <button class="tr-filter" data-filter="mindmap">Mind Maps</button>
+      <button class="tr-filter" data-filter="questions">Questions</button>
+      <button class="tr-filter" data-filter="quiz">Quizzes</button>
+    </div>
+
+    <div class="tr-chapter-grid">
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 01</div>
+          <h3>Nature and Significance of Management</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Explore management concepts, objectives, importance and levels of management.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter1-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter1-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter1-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter1-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter1-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 02</div>
+          <h3>Principles of Management</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Learn the principles of Fayol and Taylor and their practical applications.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter2-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter2-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter2-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter2-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter2-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 03</div>
+          <h3>Business Environment</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Understand the dimensions and importance of the business environment.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter3-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter3-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter3-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter3-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter3-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 04</div>
+          <h3>Planning</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Explore the planning process, features, importance and limitations.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter4-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter4-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter4-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter4-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter4-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 05</div>
+          <h3>Organising</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Learn about organisational structures, delegation and decentralisation.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter5-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter5-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter5-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter5-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter5-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 06</div>
+          <h3>Staffing</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Understand recruitment, selection, training and development.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter6-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter6-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter6-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter6-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter6-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 07</div>
+          <h3>Directing</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Explore supervision, motivation, leadership and communication.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter7-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter7-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter7-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter7-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter7-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 08</div>
+          <h3>Controlling</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Study the controlling process, its importance and relationship with planning.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter8-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter8-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter8-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter8-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter8-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 09</div>
+          <h3>Financial Management</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Understand financial decisions, capital structure and working capital.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter9-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter9-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter9-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter9-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter9-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 10</div>
+          <h3>Financial Markets</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Explore money markets, capital markets, stock exchanges and SEBI.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter10-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter10-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter10-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter10-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter10-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 11</div>
+          <h3>Marketing Management</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Discover marketing functions, marketing mix, branding and promotion.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter11-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter11-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter11-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter11-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter11-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="tr-chapter-card">
+        <div class="tr-card-top">
+          <div class="tr-chapter-number">Chapter 12</div>
+          <h3>Consumer Protection</h3>
+        </div>
+        <div class="tr-card-body">
+          <p>Learn consumer rights, responsibilities, redressal and consumer protection.</p>
+          <div class="tr-resource-list">
+            <a href="resources/class12/chapter12-notes.pdf" class="tr-resource-link" data-type="notes">📚 Notes</a>
+            <a href="resources/class12/chapter12-ppt.pptx" class="tr-resource-link" data-type="ppt">📊 PPT</a>
+            <a href="resources/class12/chapter12-mindmap.pdf" class="tr-resource-link" data-type="mindmap">🧠 Mind Map</a>
+            <a href="resources/class12/chapter12-questions.pdf" class="tr-resource-link" data-type="questions">✍️ Questions</a>
+            <a href="resources/class12/chapter12-quiz.html" class="tr-resource-link" data-type="quiz">🎯 Quiz</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="tr-no-results">No resources found for this category.</p>
+  </div>
+
+  <!-- CLOSING BANNER -->
+
+  <div class="tr-bottom">
+    <h2>Learning Beyond the Textbook</h2>
+    <p>
+      Business Studies is not just about definitions.
+      It is about understanding the world of business,
+      connecting concepts with real-life situations
+      and developing practical knowledge.
+    </p>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  const root = document.querySelector('.tr-page');
+  if (!root) return;
+
+  const classButtons = root.querySelectorAll('.tr-class-btn');
+  const panels = root.querySelectorAll('.tr-class-panel');
+
+  function applyFilter(panel, type) {
+    const cards = panel.querySelectorAll('.tr-chapter-card');
+    let visible = 0;
+
+    cards.forEach(card => {
+      const links = card.querySelectorAll('.tr-resource-link');
+      let showCard = type === 'all';
+
+      if (type !== 'all') {
+        showCard = Array.from(links).some(link =>
+          link.dataset.type === type
+        );
+      }
+
+      card.style.display = showCard ? '' : 'none';
+      if (showCard) visible++;
+    });
+
+    const message = panel.querySelector('.tr-no-results');
+    if (message) {
+      message.style.display = visible ? 'none' : 'block';
+    }
+  }
+
+  classButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const className = button.dataset.class;
+
+      classButtons.forEach(btn =>
+        btn.classList.remove('active')
+      );
+      button.classList.add('active');
+
+      panels.forEach(panel => {
+        panel.classList.toggle(
+          'active',
+          panel.id === 'tr-class-' + className
+        );
+      });
+    });
+  });
+
+  panels.forEach(panel => {
+    const filters = panel.querySelectorAll('.tr-filter');
+
+    filters.forEach(button => {
+      button.addEventListener('click', () => {
+        filters.forEach(btn =>
+          btn.classList.remove('active')
+        );
+        button.classList.add('active');
+
+        applyFilter(panel, button.dataset.filter);
+      });
+    });
+  });
+})();
+</script>
+
+</section>
