@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive Class 12 CBSE Business Studies Chapter 2 mind map: Principles of Management.">
+<title>Chapter 2 | Principles of Management</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+:root{--ink:#17243a;--muted:#617087;--paper:#f4f7fb;--card:#fff;--shadow:0 10px 30px rgba(30,50,80,.10)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{padding:24px clamp(16px,4vw,48px) 18px;background:linear-gradient(125deg,#173b68,#315e9c);color:#fff}
+.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;opacity:.8}
+h1{margin:7px 0 6px;font-size:clamp(23px,3vw,35px);line-height:1.15}
+header p{margin:0;color:#dce8f8;font-size:14px}
+main{padding:18px clamp(12px,3vw,36px) 32px;max-width:1600px;margin:auto}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+button,.search{font:inherit}
+.tool-btn{border:1px solid #d5deea;background:#fff;color:#253650;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:650;cursor:pointer}
+.tool-btn:hover{background:#edf3fb;border-color:#aebed2}
+.search{margin-left:auto;min-width:190px;max-width:290px;flex:1;border:1px solid #d5deea;border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink);outline:none}
+.search:focus{border-color:#547ac0;box-shadow:0 0 0 3px #3157a41c}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:stretch}
+.map-card,.detail-card{background:var(--card);border:1px solid #e1e8f1;border-radius:15px;box-shadow:var(--shadow);overflow:hidden}
+.map-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid #edf1f6}
+.map-head strong{font-size:14px}.map-head span{font-size:12px;color:var(--muted)}
+#map{width:100%;height:calc(100vh - 245px);min-height:570px;display:block;cursor:grab;background:radial-gradient(circle at 1px 1px,#dfe6ef 1px,transparent 0) 0 0/22px 22px,#fbfcfe}
+#map:active{cursor:grabbing}
+.link{fill:none;stroke-width:2.5;opacity:.68}
+.node rect{stroke-width:1.4;rx:10;ry:10;filter:drop-shadow(0 3px 4px rgba(35,55,80,.10));cursor:pointer}
+.node text{font-size:12px;font-weight:650;fill:#1c2b43;pointer-events:none}
+.node .toggle{fill:#fff;stroke-width:1.6;cursor:pointer}
+.node .toggle-text{font-size:12px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.node.selected rect{stroke:#17243a;stroke-width:2.8}
+.node.search-hit rect{stroke:#e08a21;stroke-width:3}
+.detail-card{padding:19px;display:flex;flex-direction:column;min-height:570px}
+.detail-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#6a7890}
+.detail-card h2{font-size:20px;line-height:1.25;margin:8px 0 10px}
+.detail-card p{font-size:14px;line-height:1.65;color:#536177;margin:0 0 12px}
+.detail-card .hint{margin-top:auto;padding:12px;background:#f2f6fc;border-radius:10px;font-size:12px;color:#536177;line-height:1.5}
+.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:750;margin-bottom:12px}
+.detail-list{padding-left:18px;margin:5px 0 16px;color:#43536a;font-size:13px;line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:11px 15px;border-top:1px solid #edf1f6;font-size:11px;color:#627188}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.detail-card{min-height:0}.detail-card .hint{margin-top:14px}#map{height:65vh;min-height:460px}.search{margin-left:0;max-width:none;flex-basis:100%}}
+@media(max-width:520px){header{padding:20px 16px}.toolbar{gap:6px}.tool-btn{padding:8px 9px;font-size:12px}#map{height:62vh;min-height:400px}.map-head span{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Class 12 · CBSE Business Studies</div>
+  <h1>Principles of Management</h1>
+  <p>Chapter 2 · Explore the concepts, principles, theories and techniques through an interactive mind map.</p>
+</header>
+<main>
+  <div class="toolbar" aria-label="Mind map controls">
+    <button class="tool-btn" id="zoomIn" type="button">＋ Zoom in</button>
+    <button class="tool-btn" id="zoomOut" type="button">－ Zoom out</button>
+    <button class="tool-btn" id="fit" type="button">Fit map</button>
+    <button class="tool-btn" id="expand" type="button">Expand all</button>
+    <button class="tool-btn" id="collapse" type="button">Collapse all</button>
+    <input class="search" id="search" type="search" placeholder="Search a topic…" aria-label="Search mind map topics">
+  </div>
+  <div class="workspace">
+    <section class="map-card">
+      <div class="map-head"><strong>Interactive chapter map</strong><span>Click a topic for details · Use + / − to expand branches · Drag to move</span></div>
+      <svg id="map" role="img" aria-label="Expandable mind map of Principles of Management"></svg>
+      <div class="legend">
+        <span><i style="background:#dceafe"></i>Nature of principles</span>
+        <span><i style="background:#dcf5e8"></i>Significance</span>
+        <span><i style="background:#fff0d8"></i>Taylor</span>
+        <span><i style="background:#f0e6ff"></i>Fayol</span>
+        <span><i style="background:#ffe4e8"></i>Comparison</span>
+      </div>
+    </section>
+    <aside class="detail-card" aria-live="polite">
+      <div class="detail-kicker" id="detailKicker">Chapter overview</div>
+      <h2 id="detailTitle">Principles of Management</h2>
+      <span class="pill" id="detailPill" style="background:#e8edff;color:#344b91">Chapter 2</span>
+      <p id="detailText">This mind map organises the chapter into the nature and significance of management principles, Taylor's Scientific Management, Fayol's Administrative Theory and a comparison of Taylor and Fayol.</p>
+      <ul class="detail-list" id="detailList">
+        <li>Select any topic to read its explanation.</li>
+        <li>Expand branches to explore supporting points.</li>
+        <li>Use search to locate a concept quickly.</li>
+      </ul>
+      <div class="hint">Study tip: Compare Taylor and Fayol carefully. Notice the difference between Taylor's focus on the shop floor and Fayol's focus on overall administration.</div>
+    </aside>
+  </div>
+</main>
+<script>
+const palette={
+ root:{fill:"#244b78",stroke:"#173b68",pill:"#e4efff",pillText:"#244b78"},
+ nature:{fill:"#dceafe",stroke:"#77a4df",pill:"#dceafe",pillText:"#244b78"},
+ significance:{fill:"#dcf5e8",stroke:"#75bd96",pill:"#dcf5e8",pillText:"#226443"},
+ taylor:{fill:"#fff0d8",stroke:"#e0ad5b",pill:"#fff0d8",pillText:"#855515"},
+ fayol:{fill:"#f0e6ff",stroke:"#ad8bd9",pill:"#f0e6ff",pillText:"#64418e"},
+ comparison:{fill:"#ffe4e8",stroke:"#df91a0",pill:"#ffe4e8",pillText:"#8b3f51"}
+};
+const data={
+ name:"Principles of Management",type:"root",
+ description:"Chapter 2 covers the nature and significance of management principles, Taylor's Scientific Management, Fayol's Administrative Theory and a comparison of Taylor and Fayol.",
+ children:[
+  {name:"Nature of Management Principles",type:"nature",description:"This section explains the concept and characteristics of management principles.",children:[
+   {name:"Concept",description:"Management principles are broad and general guidelines for decision-making. They are not rigid rules.",children:[
+    {name:"Broad and general guidelines for decision-making",description:"Principles guide managers when making decisions; they do not prescribe one fixed solution for every situation."},
+    {name:"Distinguished from pure science (not rigid)",description:"Management principles are not as rigid or exact as principles in pure sciences."},
+    {name:"Distinguished from techniques (procedures/methods)",description:"Principles provide guidance, whereas techniques refer to procedures or methods used to perform tasks."},
+    {name:"Distinguished from values (basic truths vs moral rules)",description:"Principles guide managerial decisions, while values concern beliefs about what is right or wrong."}
+   ]},
+   {name:"Characteristics",description:"The screenshot lists seven characteristics of management principles.",children:[
+    {name:"Formed by practice and experimentation",description:"Management principles are developed through observation, practical experience and experimentation."},
+    {name:"General guidelines",description:"They provide broad guidance rather than exact instructions for every situation."},
+    {name:"Universal applicability",description:"They can be applied in different types of organisations, although the manner of application may vary."},
+    {name:"Flexible and dynamic",description:"They can be adapted to changing situations and business environments."},
+    {name:"Mainly behavioural",description:"They deal largely with human behaviour and relationships in organisations."},
+    {name:"Cause and effect relationships",description:"They help managers understand the relationship between managerial actions and their consequences."},
+    {name:"Contingent on prevailing situations",description:"Their application depends on the circumstances and situation faced by the organisation."}
+   ]}
+  ]},
+  {name:"Significance of Principles",type:"significance",description:"Management principles provide useful guidance to managers and support effective administration.",children:[
+   {name:"Providing useful insights into reality",description:"Principles help managers understand real managerial situations and learn from experience."},
+   {name:"Optimum utilisation of resources and effective administration",description:"They support efficient use of resources and help improve the quality of administration."},
+   {name:"Scientific decisions based on logic",description:"They encourage decisions based on reasoned analysis rather than guesswork."},
+   {name:"Meeting changing environment requirements",description:"They help managers respond to changes in the business environment."},
+   {name:"Fulfilling social responsibilities",description:"They guide managers in considering responsibilities towards society."},
+   {name:"Training managers and developing new techniques",description:"They provide a foundation for management training and for developing improved methods of working."}
+  ]},
+  {name:"Taylor's Scientific Management",type:"taylor",description:"Frederick Winslow Taylor's Scientific Management focuses on improving efficiency and productivity through scientific analysis of work.",children:[
+   {name:"Principles of Scientific Management",description:"The screenshot identifies four principles associated with Taylor's Scientific Management.",children:[
+    {name:"Science, not Rule of Thumb",description:"Use scientific study and analysis to find the best way of performing a task instead of relying on guesswork or traditional rules of thumb."},
+    {name:"Harmony, Not Discord",description:"Management and workers should develop mutual understanding and work in harmony."},
+    {name:"Cooperation, Not Individualism",description:"Managers and workers should cooperate rather than work at cross-purposes."},
+    {name:"Development of each person to greatest efficiency",description:"Workers should be scientifically selected, trained and developed so they can reach their highest efficiency and prosperity."}
+   ]},
+   {name:"Techniques of Scientific Management",description:"The techniques listed in the mind map are methods used to analyse work and improve productivity.",children:[
+    {name:"Functional Foremanship (eight specialists)",description:"Work supervision is divided among eight specialist foremen, each responsible for a particular aspect of work."},
+    {name:"Standardisation and Simplification of Work",description:"Standardisation sets standards for tools, processes and working conditions; simplification reduces unnecessary varieties and sizes."},
+    {name:"Method Study (one best way)",description:"Method study identifies the most suitable way to perform a particular job."},
+    {name:"Motion Study (eliminate unnecessary movements)",description:"Motion study examines workers' movements and removes unnecessary motions."},
+    {name:"Time Study (standard time determination)",description:"Time study determines the standard time required to complete a task."},
+    {name:"Fatigue Study (determine rest intervals)",description:"Fatigue study identifies the amount and frequency of rest intervals needed to reduce tiredness."},
+    {name:"Differential Piece Wage System",description:"A wage system in which workers who meet or exceed the standard receive a higher rate, while those below the standard receive a lower rate."}
+   ]}
+  ]},
+  {name:"Fayol's Administrative Theory",type:"fayol",description:"Henri Fayol's Administrative Theory explains principles for managing and administering an organisation.",children:[
+   {name:"14 Principles of Management",description:"The screenshot lists Fayol's fourteen principles of management.",children:[
+    {name:"Division of Work",description:"Dividing work into specialised tasks helps improve efficiency."},
+    {name:"Authority and Responsibility",description:"Authority gives a manager the right to give orders; responsibility accompanies that authority."},
+    {name:"Discipline",description:"Employees should respect organisational rules and agreements."},
+    {name:"Unity of Command",description:"An employee should receive orders from only one superior."},
+    {name:"Unity of Direction",description:"Activities with the same objective should be directed by one manager using one plan."},
+    {name:"Subordination of Individual Interest to General Interest",description:"The interests of the organisation should take priority over an individual's interests when they conflict."},
+    {name:"Remuneration of Personnel",description:"Employees should receive fair and reasonable remuneration for their work."},
+    {name:"Centralisation and Decentralisation",description:"The degree to which authority is concentrated or distributed should be balanced appropriately."},
+    {name:"Scalar Chain",description:"There should be a clear line of authority from the highest to the lowest level."},
+    {name:"Order (place for everything and everyone)",description:"People and materials should be in their proper places."},
+    {name:"Equity",description:"Managers should treat employees with fairness, kindness and justice."},
+    {name:"Stability of Tenure of Personnel",description:"Employees should have reasonable job security and time to settle into their roles."},
+    {name:"Initiative",description:"Employees should be encouraged to think, suggest ideas and take action within their responsibilities."},
+    {name:"Esprit de Corps (team spirit)",description:"Management should promote unity, harmony and team spirit among employees."}
+   ]}
+  ]},
+  {name:"Comparison of Taylor and Fayol",type:"comparison",description:"The screenshot compares Taylor and Fayol across their perspective, approach to unity of command, applicability, basis of formation, focus and professional orientation.",children:[
+   {name:"Perspective (Shop floor level vs Top management level)",description:"Taylor focused mainly on improving efficiency at the shop-floor or operational level. Fayol focused on administration and management of the organisation as a whole."},
+   {name:"Unity of Command (Rejected by Taylor vs Staunch proponent Fayol)",description:"The screenshot contrasts Taylor's functional foremanship, involving multiple specialist supervisors, with Fayol's support for the unity of command principle."},
+   {name:"Applicability (Specialised situations vs Universal)",description:"Taylor's techniques were developed for particular work and production settings, while Fayol's principles were presented as broadly applicable to different organisations."},
+   {name:"Basis of Formation (Observations and experimentation vs Personal experience)",description:"Taylor's approach was based on work study, observation and experimentation. Fayol drew on his experience in managing organisations."},
+   {name:"Focus (Increasing productivity vs Improving overall administration)",description:"Taylor concentrated on improving worker and operational productivity. Fayol focused on improving overall administration and management."},
+   {name:"Personality (Scientist vs Practitioner)",description:"The comparison presents Taylor as a scientist and Fayol as a practitioner."}
+  ]}
+ ]
+};
+const svg=d3.select("#map"),viewport=svg.append("g");
+const width=()=>document.querySelector("#map").clientWidth,height=()=>document.querySelector("#map").clientHeight;
+const zoom=d3.zoom().scaleExtent([.15,2.5]).on("zoom",e=>viewport.attr("transform",e.transform));
+svg.call(zoom);
+let root=d3.hierarchy(data),selected=root,searchTerm="";
+function getType(d){let n=d;while(n&&!n.data.type)n=n.parent;return n?.data.type||"root"}
+function shortText(s,max=35){return s.length>max?s.slice(0,max-1)+"…":s}
+function nodeWidth(d){return Math.max(125,Math.min(260,shortText(d.data.name,38).length*7+30))}
+function update(){
+ const tree=d3.tree().nodeSize([58,255]);tree(root);
+ const nodes=root.descendants(),links=root.links();
+ const nodeSel=viewport.selectAll(".node").data(nodes,d=>d.data.name+"-"+d.depth);
+ const enter=nodeSel.enter().append("g").attr("class","node").on("click",(e,d)=>{if(e.target.classList.contains("toggle")||e.target.classList.contains("toggle-text"))return;selectNode(d)});
+ enter.append("rect");enter.append("text").attr("dominant-baseline","middle");
+ enter.append("circle").attr("class","toggle").attr("r",9).on("click",(e,d)=>{e.stopPropagation();toggleNode(d)});
+ enter.append("text").attr("class","toggle-text").on("click",(e,d)=>{e.stopPropagation();toggleNode(d)});
+ const merged=enter.merge(nodeSel);
+ merged.attr("transform",d=>`translate(${d.y},${d.x})`).classed("selected",d=>d===selected).classed("search-hit",d=>searchTerm&&d.data.name.toLowerCase().includes(searchTerm));
+ merged.select("rect").attr("x",0).attr("y",-20).attr("width",nodeWidth).attr("height",40).attr("fill",d=>palette[getType(d)].fill).attr("stroke",d=>palette[getType(d)].stroke);
+ merged.select("text:not(.toggle-text)").attr("x",12).attr("y",0).attr("fill",d=>d.depth===0?"#fff":"#1c2b43").text(d=>shortText(d.data.name,38));
+ merged.select(".toggle").attr("cx",d=>nodeWidth(d)-12).attr("cy",0).attr("fill","#fff").attr("stroke",d=>palette[getType(d)].stroke).style("display",d=>(d.children||d._children)?"":"none");
+ merged.select(".toggle-text").attr("x",d=>nodeWidth(d)-12).attr("y",0).attr("fill",d=>palette[getType(d)].pillText).text(d=>d.children?"−":d._children?"+":"").style("display",d=>(d.children||d._children)?"":"none");
+ nodeSel.exit().remove();
+ const linkSel=viewport.selectAll(".link").data(links,d=>d.target.data.name+"-"+d.target.depth);
+ linkSel.enter().insert("path",".node").attr("class","link").merge(linkSel).attr("stroke",d=>palette[getType(d.target)].stroke)
+ .attr("d",d=>`M${d.source.y+nodeWidth(d.source)},${d.source.x} C${d.source.y+nodeWidth(d.source)+80},${d.source.x} ${d.target.y-80},${d.target.x} ${d.target.y},${d.target.x}`);
+ linkSel.exit().remove();
+}
+function fitMap(){const b=viewport.node().getBBox();if(!b.width||!b.height)return;const w=width(),h=height(),s=Math.min((w-65)/b.width,(h-65)/b.height,.95);const tx=(w-b.width*s)/2-b.x*s,ty=(h-b.height*s)/2-b.y*s;svg.transition().duration(350).call(zoom.transform,d3.zoomIdentity.translate(tx,ty).scale(s))}
+function selectNode(d){
+ selected=d;update();const type=getType(d),p=palette[type];
+ document.getElementById("detailKicker").textContent=d.depth===0?"Chapter overview":type[0].toUpperCase()+type.slice(1)+" · Chapter topic";
+ document.getElementById("detailTitle").textContent=d.data.name;
+ const pill=document.getElementById("detailPill");pill.textContent=d.depth===0?"Chapter 2":(d.children||d._children)?"Topic and subtopics":"Key point";pill.style.background=p.pill;pill.style.color=p.pillText;
+ document.getElementById("detailText").textContent=d.data.description||"This point is listed as a subtopic in the chapter mind map.";
+ const list=document.getElementById("detailList");list.replaceChildren();const kids=d.children||d._children;
+ (kids?.length?kids.map(c=>c.data.name):["This is a key point in the chapter structure."]).forEach(t=>{const li=document.createElement("li");li.textContent=t;list.appendChild(li)});
+}
+function toggleNode(d){if(d.children){d._children=d.children;d.children=null}else if(d._children){d.children=d._children;d._children=null}selectNode(d);fitMapIfNeeded()}
+function fitMapIfNeeded(){/* preserve current pan and zoom after branch toggles */}
+function expandAll(d){if(d._children){d.children=d._children;d._children=null}(d.children||[]).forEach(expandAll)}
+function collapseChildren(d){if(d.children){d._children=d.children;d.children=null}(d._children||[]).forEach(collapseChildren)}
+document.getElementById("zoomIn").onclick=()=>svg.transition().call(zoom.scaleBy,1.25);
+document.getElementById("zoomOut").onclick=()=>svg.transition().call(zoom.scaleBy,.8);
+document.getElementById("fit").onclick=fitMap;
+document.getElementById("expand").onclick=()=>{expandAll(root);update();fitMap()};
+document.getElementById("collapse").onclick=()=>{collapseChildren(root);if(root._children){root.children=root._children;root._children=null}update();fitMap()};
+document.getElementById("search").addEventListener("input",e=>{
+ searchTerm=e.target.value.trim().toLowerCase();
+ if(searchTerm){const match=root.descendants().find(d=>d.data.name.toLowerCase().includes(searchTerm));if(match){let p=match.parent;while(p){if(p._children){p.children=p._children;p._children=null}p=p.parent}selected=match}}
+ update();if(searchTerm){const match=root.descendants().find(d=>d.data.name.toLowerCase().includes(searchTerm));if(match)selectNode(match)}
+});
+update();selectNode(root);requestAnimationFrame(fitMap);window.addEventListener("resize",fitMap);
+</script>
+</body>
+</html>
