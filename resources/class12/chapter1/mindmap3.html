@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive Class 12 CBSE Business Studies Chapter 3 mind map: Business Environment.">
+<title>Chapter 3 | Business Environment</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+:root{--ink:#17243a;--muted:#617087;--paper:#f4f7fb;--card:#fff;--shadow:0 10px 30px rgba(30,50,80,.10)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{padding:24px clamp(16px,4vw,48px) 18px;background:linear-gradient(125deg,#173b68,#315e9c);color:#fff}
+.eyebrow{font-size:12px;letter-spacing:.13em;text-transform:uppercase;font-weight:750;opacity:.8}
+h1{margin:7px 0 6px;font-size:clamp(23px,3vw,35px);line-height:1.15}
+header p{margin:0;color:#dce8f8;font-size:14px}
+main{padding:18px clamp(12px,3vw,36px) 32px;max-width:1600px;margin:auto}
+.toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+button,.search{font:inherit}
+.tool-btn{border:1px solid #d5deea;background:#fff;color:#253650;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:650;cursor:pointer}
+.tool-btn:hover{background:#edf3fb;border-color:#aebed2}
+.search{margin-left:auto;min-width:190px;max-width:290px;flex:1;border:1px solid #d5deea;border-radius:9px;padding:10px 12px;background:#fff;color:var(--ink);outline:none}
+.search:focus{border-color:#547ac0;box-shadow:0 0 0 3px #3157a41c}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:stretch}
+.map-card,.detail-card{background:var(--card);border:1px solid #e1e8f1;border-radius:15px;box-shadow:var(--shadow);overflow:hidden}
+.map-head{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 16px;border-bottom:1px solid #edf1f6}
+.map-head strong{font-size:14px}.map-head span{font-size:12px;color:var(--muted)}
+#map{width:100%;height:calc(100vh - 245px);min-height:570px;display:block;cursor:grab;background:radial-gradient(circle at 1px 1px,#dfe6ef 1px,transparent 0) 0 0/22px 22px,#fbfcfe}
+#map:active{cursor:grabbing}
+.link{fill:none;stroke-width:2.5;opacity:.68}
+.node rect{stroke-width:1.4;rx:10;ry:10;filter:drop-shadow(0 3px 4px rgba(35,55,80,.10));cursor:pointer}
+.node text{font-size:12px;font-weight:650;fill:#1c2b43;pointer-events:none}
+.node .toggle{fill:#fff;stroke-width:1.6;cursor:pointer}
+.node .toggle-text{font-size:12px;font-weight:800;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.node.selected rect{stroke:#17243a;stroke-width:2.8}
+.node.search-hit rect{stroke:#e08a21;stroke-width:3}
+.detail-card{padding:19px;display:flex;flex-direction:column;min-height:570px}
+.detail-kicker{font-size:11px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:#6a7890}
+.detail-card h2{font-size:20px;line-height:1.25;margin:8px 0 10px}
+.detail-card p{font-size:14px;line-height:1.65;color:#536177;margin:0 0 12px}
+.detail-card .hint{margin-top:auto;padding:12px;background:#f2f6fc;border-radius:10px;font-size:12px;color:#536177;line-height:1.5}
+.pill{display:inline-block;border-radius:30px;padding:5px 9px;font-size:11px;font-weight:750;margin-bottom:12px}
+.detail-list{padding-left:18px;margin:5px 0 16px;color:#43536a;font-size:13px;line-height:1.7}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:11px 15px;border-top:1px solid #edf1f6;font-size:11px;color:#627188}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+@media(max-width:900px){.workspace{grid-template-columns:1fr}.detail-card{min-height:0}.detail-card .hint{margin-top:14px}#map{height:65vh;min-height:460px}.search{margin-left:0;max-width:none;flex-basis:100%}}
+@media(max-width:520px){header{padding:20px 16px}.toolbar{gap:6px}.tool-btn{padding:8px 9px;font-size:12px}#map{height:62vh;min-height:400px}.map-head span{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Class 12 · CBSE Business Studies</div>
+  <h1>Business Environment</h1>
+  <p>Chapter 3 · Explore the features, importance, dimensions and changes in the Indian business environment.</p>
+</header>
+<main>
+  <div class="toolbar" aria-label="Mind map controls">
+    <button class="tool-btn" id="zoomIn" type="button">＋ Zoom in</button>
+    <button class="tool-btn" id="zoomOut" type="button">－ Zoom out</button>
+    <button class="tool-btn" id="fit" type="button">Fit map</button>
+    <button class="tool-btn" id="expand" type="button">Expand all</button>
+    <button class="tool-btn" id="collapse" type="button">Collapse all</button>
+    <input class="search" id="search" type="search" placeholder="Search a topic…" aria-label="Search mind map topics">
+  </div>
+  <div class="workspace">
+    <section class="map-card">
+      <div class="map-head"><strong>Interactive chapter map</strong><span>Click a topic for details · Use + / − to expand branches · Drag to move</span></div>
+      <svg id="map" role="img" aria-label="Expandable mind map of Business Environment"></svg>
+      <div class="legend">
+        <span><i style="background:#dceafe"></i>Meaning &amp; features</span>
+        <span><i style="background:#dcf5e8"></i>Importance</span>
+        <span><i style="background:#fff0d8"></i>Dimensions</span>
+        <span><i style="background:#f0e6ff"></i>Indian economy</span>
+        <span><i style="background:#ffe4e8"></i>Demonetisation</span>
+      </div>
+    </section>
+    <aside class="detail-card" aria-live="polite">
+      <div class="detail-kicker" id="detailKicker">Chapter overview</div>
+      <h2 id="detailTitle">Business Environment</h2>
+      <span class="pill" id="detailPill" style="background:#e8edff;color:#344b91">Chapter 3</span>
+      <p id="detailText">This mind map organises the chapter into meaning and features, importance, dimensions of business environment, the economic environment in India and demonetisation.</p>
+      <ul class="detail-list" id="detailList">
+        <li>Select any topic to read its explanation.</li>
+        <li>Expand branches to explore supporting points.</li>
+        <li>Use search to locate a concept quickly.</li>
+      </ul>
+      <div class="hint">Study tip: Link each dimension of the business environment to a real business example. Then revise the changes in India's economic environment and the effects of demonetisation.</div>
+    </aside>
+  </div>
+</main>
+<script>
+const palette={
+ root:{fill:"#244b78",stroke:"#173b68",pill:"#e4efff",pillText:"#244b78"},
+ meaning:{fill:"#dceafe",stroke:"#77a4df",pill:"#dceafe",pillText:"#244b78"},
+ importance:{fill:"#dcf5e8",stroke:"#75bd96",pill:"#dcf5e8",pillText:"#226443"},
+ dimensions:{fill:"#fff0d8",stroke:"#e0ad5b",pill:"#fff0d8",pillText:"#855515"},
+ india:{fill:"#f0e6ff",stroke:"#ad8bd9",pill:"#f0e6ff",pillText:"#64418e"},
+ demonetisation:{fill:"#ffe4e8",stroke:"#df91a0",pill:"#ffe4e8",pillText:"#8b3f51"}
+};
+const data={
+ name:"Business Environment",type:"root",
+ description:"Chapter 3 covers the meaning and features of the business environment, its importance, its dimensions, changes in India's economic environment and demonetisation.",
+ children:[
+  {name:"Meaning and Features",type:"meaning",description:"The business environment is the totality of external forces that influence a business. The map lists its key features.",children:[
+   {name:"Totality of external forces",description:"The business environment includes the external forces that affect the functioning and decisions of a business."},
+   {name:"Specific forces (direct impact)",description:"Specific forces have a direct impact on an individual business. Examples listed are customers, investors, competitors and suppliers."},
+   {name:"General forces (indirect impact)",description:"General forces affect businesses indirectly. Examples listed are social, political, legal and technological forces."},
+   {name:"Inter-relatedness of elements",description:"Different elements of the business environment are connected and influence one another."},
+   {name:"Dynamic nature",description:"The business environment keeps changing over time."},
+   {name:"Uncertainty of future events",description:"Future changes in the business environment are difficult to predict with complete accuracy."},
+   {name:"Complexity of conditions",description:"Many environmental forces operate together, making the business environment complex."},
+   {name:"Relativity across countries and regions",description:"The business environment differs across countries and regions."}
+  ]},
+  {name:"Importance of Environment",type:"importance",description:"Understanding the business environment helps businesses recognise opportunities, prepare for threats and improve decisions and performance.",children:[
+   {name:"Identify opportunities and first mover advantage",description:"Environmental awareness helps a business identify opportunities early and gain an advantage by acting before competitors."},
+   {name:"Identify threats and early warning signals",description:"It helps businesses notice potential problems and receive early warning signals before threats become serious."},
+   {name:"Tapping useful resources (inputs and outputs)",description:"Businesses obtain resources from the environment and provide goods or services to it."},
+   {name:"Coping with rapid changes",description:"Awareness of the environment helps businesses respond to fast-changing conditions."},
+   {name:"Assisting in planning and policy formulation",description:"Environmental understanding supports realistic plans and suitable business policies."},
+   {name:"Improving business performance",description:"Businesses that understand and respond to environmental changes can improve their performance."}
+  ]},
+  {name:"Dimensions of Business Environment",type:"dimensions",description:"The map divides the business environment into six dimensions: economic, social, technological, political and legal, with the economic environment represented as a distinct dimension.",children:[
+   {name:"Economic Environment",description:"Economic factors influence the costs, demand, purchasing power and financial conditions faced by businesses.",children:[
+    {name:"Interest rates",description:"Interest rates affect the cost of borrowing and the return on savings and investments."},
+    {name:"Inflation rates",description:"Inflation affects the general price level and the purchasing power of money."},
+    {name:"Changes in disposable income",description:"Changes in income available after taxes can influence consumer spending and demand."},
+    {name:"Stock market indices",description:"Stock market indices reflect movements in the share market and can influence investor and business confidence."},
+    {name:"Value of rupee",description:"Changes in the value of the rupee affect import costs, export competitiveness and foreign transactions."}
+   ]},
+   {name:"Social Environment",description:"The social environment includes society's traditions, values, trends and demographic characteristics.",children:[
+    {name:"Traditions and social practices",description:"Established customs and practices can influence consumer preferences and business activity."},
+    {name:"Values cherished by society",description:"Social values shape what consumers consider acceptable, desirable and important."},
+    {name:"Social trends (health and fitness)",description:"Changing lifestyle trends, such as greater interest in health and fitness, can create new patterns of demand."},
+    {name:"Major elements: literacy, birth and death rates, composition of family",description:"Demographic and social indicators help businesses understand the characteristics and needs of the population."}
+   ]},
+   {name:"Technological Environment",description:"The technological environment includes scientific improvements, innovations and new ways of operating.",children:[
+    {name:"Scientific improvements and innovations",description:"New discoveries and innovations can change products, production processes and business opportunities."},
+    {name:"New methods of operating business and online services",description:"Technology enables new operating methods, digital services and online business models."}
+   ]},
+   {name:"Political Environment",description:"The political environment includes the prevailing political system, ideologies and the extent of government intervention.",children:[
+    {name:"Prevailing political system and ideologies",description:"The political system and the ideas guiding government policy influence the business environment."},
+    {name:"Extent of government intervention",description:"Government involvement in business activities can affect decisions, operations and markets."}
+   ]},
+   {name:"Legal Environment",description:"The legal environment includes legislation and administrative orders that businesses must follow.",children:[
+    {name:"Legislations and administrative orders",description:"Businesses must operate within the laws, rules and official orders applicable to them."},
+    {name:"Key acts: Companies Act 2013, Factories Act 1948, Consumer Protection Act 1986",description:"The screenshot lists these three Acts as examples of laws relevant to the business environment. Check the prescribed textbook for the exact syllabus treatment and current legal position."}
+   ]}
+  ]},
+  {name:"Economic Environment in India",type:"india",description:"The map traces the Indian economic environment through the pre-1991 scenario, the crisis of June 1991 and the New Industrial Policy of 1991.",children:[
+   {name:"Pre-1991 Scenario",description:"The map describes the pre-1991 economy through its agricultural and rural character, central planning and state control, and mixed economy structure.",children:[
+    {name:"Agricultural and rural character",description:"Agriculture and rural activity played a major role in the economy."},
+    {name:"Central planning and state control",description:"Economic activity was guided by central planning and substantial government control."},
+    {name:"Mixed economy structure",description:"The economy included both public-sector and private-sector activity."}
+   ]},
+   {name:"Crisis of June 1991",description:"The screenshot identifies three pressures associated with the 1991 economic crisis.",children:[
+    {name:"Fiscal deficit at 6.6 percent of GDP",description:"The map records a fiscal deficit of 6.6 percent of GDP."},
+    {name:"Depleted foreign exchange reserves",description:"Foreign exchange reserves had fallen to a critically low level."},
+    {name:"Soaring inflation rate at 13–14 percent",description:"The map records a high inflation rate of around 13–14 percent."}
+   ]},
+   {name:"New Industrial Policy 1991",description:"The New Industrial Policy of 1991 is organised around liberalisation, privatisation and globalisation.",children:[
+    {name:"Liberalisation: abolition of industrial licensing",description:"Liberalisation reduced government controls and removed industrial licensing requirements in many areas."},
+    {name:"Privatisation: disinvestment and transfer to the private sector",description:"Privatisation involved a greater role for the private sector, including disinvestment in public-sector enterprises."},
+    {name:"Globalisation: integration of world economies and trade liberalisation",description:"Globalisation involved integrating the Indian economy with the world economy and liberalising trade."}
+   ]}
+  ]},
+  {name:"Demonetisation",type:"demonetisation",description:"The map records the announcement date, notes about the currency notes affected, objectives, features and impacts of demonetisation.",children:[
+   {name:"Announcement Date: November 8, 2016",description:"The screenshot gives 8 November 2016 as the announcement date."},
+   {name:"Notes affected: Rs 500 and Rs 1,000",description:"The map identifies the old ₹500 and ₹1,000 currency notes as the notes affected."},
+   {name:"Objectives: curb corruption, black money and counterfeiting",description:"The objectives listed are to curb corruption, black money and counterfeit currency."},
+   {name:"Features",description:"The map lists three features associated with demonetisation.",children:[
+    {name:"Tax administration measure",description:"Demonetisation was presented as a measure connected with improving tax compliance and administration."},
+    {name:"Channelising savings into formal financial system",description:"It aimed to encourage money held outside the formal system to enter banks and formal financial channels."},
+    {name:"Creation of less-cash or cash-lite economy",description:"It aimed to encourage greater use of non-cash payment methods."}
+   ]},
+   {name:"Impact",description:"The map lists four possible impacts associated with demonetisation.",children:[
+    {name:"Decline in cash transactions and increase in bank deposits",description:"The map records a decline in cash transactions and an increase in bank deposits."},
+    {name:"Decline in private wealth and real estate prices",description:"The map lists a decline in private wealth and real estate prices as an impact."},
+    {name:"Increase in digital transactions",description:"The map records an increase in digital transactions."},
+    {name:"Rise in income tax collection",description:"The map records a rise in income tax collection."}
+   ]}
+  ]}
+ ]
+};
+const svg=d3.select("#map"),viewport=svg.append("g");
+const width=()=>document.querySelector("#map").clientWidth,height=()=>document.querySelector("#map").clientHeight;
+const zoom=d3.zoom().scaleExtent([.12,2.5]).on("zoom",e=>viewport.attr("transform",e.transform));
+svg.call(zoom);
+let root=d3.hierarchy(data),selected=root,searchTerm="";
+function getType(d){let n=d;while(n&&!n.data.type)n=n.parent;return n?.data.type||"root"}
+function shortText(s,max=37){return s.length>max?s.slice(0,max-1)+"…":s}
+function nodeWidth(d){return Math.max(125,Math.min(275,shortText(d.data.name,40).length*7+30))}
+function update(){
+ const tree=d3.tree().nodeSize([58,260]);tree(root);
+ const nodes=root.descendants(),links=root.links();
+ const nodeSel=viewport.selectAll(".node").data(nodes,d=>d.data.name+"-"+d.depth);
+ const enter=nodeSel.enter().append("g").attr("class","node").on("click",(e,d)=>{if(e.target.classList.contains("toggle")||e.target.classList.contains("toggle-text"))return;selectNode(d)});
+ enter.append("rect");enter.append("text").attr("dominant-baseline","middle");
+ enter.append("circle").attr("class","toggle").attr("r",9).on("click",(e,d)=>{e.stopPropagation();toggleNode(d)});
+ enter.append("text").attr("class","toggle-text").on("click",(e,d)=>{e.stopPropagation();toggleNode(d)});
+ const merged=enter.merge(nodeSel);
+ merged.attr("transform",d=>`translate(${d.y},${d.x})`).classed("selected",d=>d===selected).classed("search-hit",d=>searchTerm&&d.data.name.toLowerCase().includes(searchTerm));
+ merged.select("rect").attr("x",0).attr("y",-20).attr("width",nodeWidth).attr("height",40).attr("fill",d=>palette[getType(d)].fill).attr("stroke",d=>palette[getType(d)].stroke);
+ merged.select("text:not(.toggle-text)").attr("x",12).attr("y",0).attr("fill",d=>d.depth===0?"#fff":"#1c2b43").text(d=>shortText(d.data.name,40));
+ merged.select(".toggle").attr("cx",d=>nodeWidth(d)-12).attr("cy",0).attr("fill","#fff").attr("stroke",d=>palette[getType(d)].stroke).style("display",d=>(d.children||d._children)?"":"none");
+ merged.select(".toggle-text").attr("x",d=>nodeWidth(d)-12).attr("y",0).attr("fill",d=>palette[getType(d)].pillText).text(d=>d.children?"−":d._children?"+":"").style("display",d=>(d.children||d._children)?"":"none");
+ nodeSel.exit().remove();
+ const linkSel=viewport.selectAll(".link").data(links,d=>d.target.data.name+"-"+d.target.depth);
+ linkSel.enter().insert("path",".node").attr("class","link").merge(linkSel).attr("stroke",d=>palette[getType(d.target)].stroke)
+ .attr("d",d=>`M${d.source.y+nodeWidth(d.source)},${d.source.x} C${d.source.y+nodeWidth(d.source)+80},${d.source.x} ${d.target.y-80},${d.target.x} ${d.target.y},${d.target.x}`);
+ linkSel.exit().remove();
+}
+function fitMap(){const b=viewport.node().getBBox();if(!b.width||!b.height)return;const w=width(),h=height(),s=Math.min((w-65)/b.width,(h-65)/b.height,.9);const tx=(w-b.width*s)/2-b.x*s,ty=(h-b.height*s)/2-b.y*s;svg.transition().duration(350).call(zoom.transform,d3.zoomIdentity.translate(tx,ty).scale(s))}
+function selectNode(d){
+ selected=d;update();const type=getType(d),p=palette[type];
+ document.getElementById("detailKicker").textContent=d.depth===0?"Chapter overview":type[0].toUpperCase()+type.slice(1)+" · Chapter topic";
+ document.getElementById("detailTitle").textContent=d.data.name;
+ const pill=document.getElementById("detailPill");pill.textContent=d.depth===0?"Chapter 3":(d.children||d._children)?"Topic and subtopics":"Key point";pill.style.background=p.pill;pill.style.color=p.pillText;
+ document.getElementById("detailText").textContent=d.data.description||"This point is listed as a subtopic in the chapter mind map.";
+ const list=document.getElementById("detailList");list.replaceChildren();const kids=d.children||d._children;
+ (kids?.length?kids.map(c=>c.data.name):["This is a key point in the chapter structure."]).forEach(t=>{const li=document.createElement("li");li.textContent=t;list.appendChild(li)});
+}
+function toggleNode(d){if(d.children){d._children=d.children;d.children=null}else if(d._children){d.children=d._children;d._children=null}selectNode(d)}
+function expandAll(d){if(d._children){d.children=d._children;d._children=null}(d.children||[]).forEach(expandAll)}
+function collapseChildren(d){if(d.children){d._children=d.children;d.children=null}(d._children||[]).forEach(collapseChildren)}
+document.getElementById("zoomIn").onclick=()=>svg.transition().call(zoom.scaleBy,1.25);
+document.getElementById("zoomOut").onclick=()=>svg.transition().call(zoom.scaleBy,.8);
+document.getElementById("fit").onclick=fitMap;
+document.getElementById("expand").onclick=()=>{expandAll(root);update();fitMap()};
+document.getElementById("collapse").onclick=()=>{collapseChildren(root);if(root._children){root.children=root._children;root._children=null}update();fitMap()};
+document.getElementById("search").addEventListener("input",e=>{
+ searchTerm=e.target.value.trim().toLowerCase();
+ if(searchTerm){const match=root.descendants().find(d=>d.data.name.toLowerCase().includes(searchTerm));if(match){let p=match.parent;while(p){if(p._children){p.children=p._children;p._children=null}p=p.parent}selected=match}}
+ update();if(searchTerm){const match=root.descendants().find(d=>d.data.name.toLowerCase().includes(searchTerm));if(match)selectNode(match)}
+});
+update();selectNode(root);requestAnimationFrame(fitMap);window.addEventListener("resize",fitMap);
+</script>
+</body>
+</html>
