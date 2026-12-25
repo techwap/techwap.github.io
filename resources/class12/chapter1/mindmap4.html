@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Interactive CBSE Class 12 Business Studies Chapter 4 mind map: Planning.">
+<title>Chapter 4 | Planning</title>
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+:root{--ink:#1b2b43;--muted:#64748b;--bg:#f3f6fb;--line:#e2e8f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+header{padding:24px clamp(16px,4vw,48px);background:linear-gradient(120deg,#173b68,#3867a5);color:white}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:11px;font-weight:800;opacity:.8}
+h1{font-size:clamp(26px,3vw,36px);margin:7px 0}header p{margin:0;color:#dbeafe;font-size:14px}
+main{max-width:1600px;margin:auto;padding:18px clamp(12px,3vw,36px) 32px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button,input{font:inherit}.btn,.search{border:1px solid #d5deea;background:#fff;border-radius:9px;padding:9px 12px;color:#263750;font-size:13px}
+.btn{cursor:pointer;font-weight:650}.btn:hover{background:#edf4ff}.search{margin-left:auto;min-width:190px;flex:1;max-width:290px;outline:none}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px}
+.panel,.details{background:#fff;border:1px solid var(--line);border-radius:15px;box-shadow:0 10px 28px #1e35500e;overflow:hidden}
+.panelhead{padding:13px 16px;border-bottom:1px solid #edf1f6;display:flex;justify-content:space-between;gap:10px}
+.panelhead strong{font-size:14px}.panelhead span{font-size:12px;color:var(--muted)}
+#map{width:100%;height:calc(100vh - 240px);min-height:570px;display:block;background:radial-gradient(#dfe7f1 1px,transparent 1px) 0 0/22px 22px,#fbfcfe;cursor:grab}
+#map:active{cursor:grabbing}.link{fill:none;stroke-width:2.5;opacity:.72}
+.node rect{stroke-width:1.4;rx:9;filter:drop-shadow(0 3px 4px #26375018);cursor:pointer}
+.node text{font-size:12px;font-weight:650;fill:#1b2b43;pointer-events:none}
+.node .toggle{fill:white;stroke-width:1.6;cursor:pointer}.node .toggletext{text-anchor:middle;dominant-baseline:central;font-size:12px;font-weight:800;pointer-events:none}
+.node.selected rect{stroke:#17243a;stroke-width:2.8}.node.hit rect{stroke:#e18b26;stroke-width:3}
+.details{padding:19px;min-height:570px;display:flex;flex-direction:column}
+.label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:800;color:#738198}
+.details h2{font-size:20px;line-height:1.25;margin:8px 0 12px}.pill{font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px;align-self:flex-start;margin-bottom:12px}
+.details p{font-size:14px;line-height:1.65;color:#536177;margin:0 0 10px}.details ul{padding-left:19px;color:#46566c;font-size:13px;line-height:1.7;margin:4px 0 16px}
+.tip{margin-top:auto;padding:12px;border-radius:10px;background:#f1f5fb;color:#536177;font-size:12px;line-height:1.55}
+.legend{padding:11px 15px;border-top:1px solid #edf1f6;display:flex;gap:8px 14px;flex-wrap:wrap;color:#617087;font-size:11px}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.details{min-height:0}#map{height:65vh;min-height:450px}.search{margin-left:0;max-width:none;flex-basis:100%}}
+@media(max-width:520px){header{padding:20px 16px}.btn{padding:8px 9px;font-size:12px}#map{height:62vh;min-height:400px}.panelhead span{display:none}}
+</style></head>
+<body>
+<header><div class="kicker">Class 12 · CBSE Business Studies</div><h1>Planning</h1><p>Chapter 4 · Explore the concept, importance, features, limitations, process and types of plans.</p></header>
+<main>
+<div class="toolbar">
+<button class="btn" id="zin">＋ Zoom in</button><button class="btn" id="zout">－ Zoom out</button><button class="btn" id="fit">Fit map</button><button class="btn" id="expand">Expand all</button><button class="btn" id="collapse">Collapse all</button>
+<input class="search" id="search" type="search" placeholder="Search a topic…" aria-label="Search mind map">
+</div>
+<div class="layout">
+<section class="panel"><div class="panelhead"><strong>Interactive chapter mind map</strong><span>Click a topic for details · Drag to move · Expand branches with + / −</span></div><svg id="map" role="img" aria-label="Expandable mind map of Planning"></svg>
+<div class="legend"><span><i style="background:#dceafe"></i>Concept</span><span><i style="background:#dcf5e8"></i>Importance</span><span><i style="background:#fff0d8"></i>Features</span><span><i style="background:#f0e6ff"></i>Limitations</span><span><i style="background:#ffe4e8"></i>Process &amp; plans</span></div></section>
+<aside class="details" aria-live="polite"><div class="label" id="dlabel">Chapter overview</div><h2 id="dtitle">Planning</h2><span class="pill" id="dpill" style="background:#e4efff;color:#244b78">Chapter 4</span><p id="dtext">Planning means deciding in advance what to do and how to do it. It is the primary managerial function and involves choosing among alternatives.</p><ul id="dlist"><li>Select a topic in the map to read its explanation.</li><li>Expand branches to see supporting points.</li><li>Use the search box to find a concept.</li></ul><div class="tip">Study tip: Learn the planning process in sequence. For each step, connect it to a practical decision a business might make before launching a product or service.</div></aside>
+</div></main>
+<script>
+const colors={
+root:{fill:"#244b78",stroke:"#173b68",pill:"#e4efff",text:"#244b78"},
+concept:{fill:"#dceafe",stroke:"#79a5dc",pill:"#dceafe",text:"#244b78"},
+importance:{fill:"#dcf5e8",stroke:"#78bd98",pill:"#dcf5e8",text:"#226443"},
+features:{fill:"#fff0d8",stroke:"#dfb267",pill:"#fff0d8",text:"#855515"},
+limits:{fill:"#f0e6ff",stroke:"#ad8bd9",pill:"#f0e6ff",text:"#64418e"},
+process:{fill:"#ffe4e8",stroke:"#df91a0",pill:"#ffe4e8",text:"#8b3f51"},
+types:{fill:"#e2f3f3",stroke:"#83bdbb",pill:"#e2f3f3",text:"#276568"}
+};
+const data={name:"Planning",type:"root",description:"Planning is deciding in advance what to do and how to do it. It is a primary managerial function that bridges the gap between the present position and the desired future.",children:[
+{name:"Concept of Planning",type:"concept",description:"Planning means deciding in advance what to do and how to do it. It involves choosing among alternatives and thinking ahead.",children:[
+{name:"Definition: Deciding in advance what to do and how to do",description:"Planning is deciding in advance what is to be done and how it is to be done."},
+{name:"Primary managerial function",description:"Planning provides the basis for the other functions of management."},
+{name:"Closer connection with creativity and innovation",description:"Planning encourages managers to think of new ideas and innovative ways to achieve objectives."},
+{name:"Bridges the gap between present and desired future",description:"Planning identifies where the organisation is now and determines the actions needed to reach its desired position."},
+{name:"Involves decision making and choice among alternatives",description:"Managers evaluate possible courses of action and select the most suitable alternative."}]},
+{name:"Importance of Planning",type:"importance",description:"Planning gives direction, reduces uncertainty, avoids wasteful activities and supports decisions and control.",children:[
+{name:"Provides directions for action and coordination",description:"Planning makes objectives clear and helps employees coordinate their efforts."},
+{name:"Reduces the risks of uncertainty through forecasting",description:"Forecasting helps managers anticipate possible future events and prepare for them. Planning reduces risk but cannot remove uncertainty completely."},
+{name:"Reduces overlapping and wasteful activities",description:"Clear plans and responsibilities reduce duplication of work and unnecessary use of resources."},
+{name:"Promotes innovative ideas and growth",description:"Planning encourages managers to explore new ideas and better ways of working."},
+{name:"Facilitates decision making",description:"Planning helps managers compare alternatives and make informed decisions."},
+{name:"Establishes standards for controlling",description:"Plans set targets and standards against which actual performance can later be compared."}]},
+{name:"Features of Planning",type:"features",description:"Planning is goal-oriented, pervasive, continuous and futuristic. It involves decision-making and requires logical thinking.",children:[
+{name:"Focuses on achieving objectives",description:"Every plan is directed towards achieving specific organisational objectives."},
+{name:"Primary function of management (primacy)",description:"Planning comes first and provides the foundation for organising, staffing, directing and controlling."},
+{name:"Pervasive across all levels and departments",description:"Planning is required at every level of management and in all departments, although the scope differs."},
+{name:"Continuous process forming a planning cycle",description:"Planning is ongoing. Plans are reviewed and modified as conditions and objectives change."},
+{name:"Futuristic and forward looking function",description:"Planning looks ahead and anticipates future conditions and events."},
+{name:"Involves decision making from alternatives",description:"A plan is selected after considering different possible courses of action."},
+{name:"Mental exercise requiring logical thinking",description:"Planning requires thought, analysis, judgement and logical evaluation rather than physical effort alone."}]},
+{name:"Limitations of Planning",type:"limits",description:"Planning is useful, but it has limitations: it can create rigidity, may not work well in a changing environment, can reduce creativity, involves cost and time, and does not guarantee success.",children:[
+{name:"Leads to rigidity in operations",description:"Strict adherence to plans may reduce flexibility when unexpected situations arise."},
+{name:"May not work in a dynamic environment",description:"Plans may become unsuitable when business conditions change quickly."},
+{name:"Reduces creativity for middle management",description:"When plans are imposed from above, middle managers may have less freedom to develop their own ideas."},
+{name:"Involves huge costs in time and money",description:"Collecting information, forecasting, consulting and preparing plans require resources."},
+{name:"Time-consuming process",description:"Preparing and evaluating plans can take considerable time."},
+{name:"Does not guarantee success",description:"Even a well-prepared plan may fail because of unforeseen events or ineffective implementation."}]},
+{name:"Planning Process",type:"process",description:"The planning process moves from setting objectives to developing premises, identifying and evaluating alternatives, selecting and implementing a plan, and following up.",children:[
+{name:"Setting objectives for organisation and units",description:"The organisation first decides what it wants to achieve. Objectives should guide the plans of departments and units."},
+{name:"Developing premises through assumptions and forecasts",description:"Managers establish assumptions about future conditions, such as demand, costs, competition and government policy."},
+{name:"Identifying alternative courses of action",description:"Different possible ways of achieving the objectives are identified."},
+{name:"Evaluating alternative courses of action",description:"Each alternative is assessed by considering factors such as cost, risk, benefits and available resources."},
+{name:"Selecting an alternative",description:"The most suitable course of action is chosen. Sometimes a combination of alternatives may be used."},
+{name:"Implementing the plan into action",description:"The selected plan is put into practice by assigning responsibilities and providing resources."},
+{name:"Follow-up action and monitoring",description:"Actual progress is monitored and corrective action is taken when required."}]},
+{name:"Types of Plans",type:"types",description:"Plans may be classified as single-use plans, standing plans and other plans such as objectives and strategy.",children:[
+{name:"Single-Use Plans",description:"Single-use plans are designed for a specific situation or a one-time activity. They are not repeatedly used in the same form.",children:[
+{name:"Non-recurring situations and one-time events",description:"These plans address activities that are unlikely to be repeated in exactly the same way."},
+{name:"Programmes: Detailed statements outlining project elements",description:"Programmes specify the major steps, activities, responsibilities and resources involved in a project."},
+{name:"Projects: Similar to programmes but differ in scope",description:"A project is a specific, often smaller component or activity within a programme, with a defined objective."},
+{name:"Budgets: Statement of expected results expressed numerically",description:"A budget expresses expected results, usually in numerical or financial terms, for a specific period or activity."}]},
+{name:"Standing Plans",description:"Standing plans are used repeatedly to deal with activities that occur regularly.",children:[
+{name:"Regular activities over a period of time",description:"Standing plans guide recurring and routine organisational activities."},
+{name:"Policies: General statements guiding thinking",description:"Policies provide broad guidelines for decision-making and help maintain consistency."},
+{name:"Procedures: Routine chronological steps to carry out activities",description:"Procedures specify the sequence of steps to be followed in particular situations."},
+{name:"Methods: Prescribed ways to perform tasks",description:"Methods describe the specific manner in which a particular task should be performed."},
+{name:"Rules: Specific statements with no flexibility",description:"Rules clearly state what must or must not be done, leaving little room for discretion."}]},
+{name:"Other Plans",description:"The screenshot groups objectives and strategy under other plans.",children:[
+{name:"Objectives: Desired future position and end results",description:"Objectives are the specific results an organisation wants to achieve."},
+{name:"Strategy: Comprehensive long-term plan defining direction and scope",description:"Strategy is a broad, long-term plan that sets the organisation's direction and scope in relation to its environment."}]}
+]}
+]};
+const svg=d3.select("#map"),g=svg.append("g"),w=()=>document.querySelector("#map").clientWidth,h=()=>document.querySelector("#map").clientHeight;
+const zoom=d3.zoom().scaleExtent([.12,2.5]).on("zoom",e=>g.attr("transform",e.transform));svg.call(zoom);
+let root=d3.hierarchy(data),selected=root,term="";
+function typeOf(d){let n=d;while(n&&!n.data.type)n=n.parent;return n?.data.type||"root"}
+function widthOf(d){return Math.max(130,Math.min(280,Math.min(d.data.name.length,42)*7+28))}
+function label(s){return s.length>41?s.slice(0,40)+"…":s}
+function draw(){
+d3.tree().nodeSize([58,260])(root);let ns=root.descendants(),ls=root.links();
+let sel=g.selectAll(".node").data(ns,d=>d.data.name+"-"+d.depth),en=sel.enter().append("g").attr("class","node").on("click",(e,d)=>{if(e.target.classList.contains("toggle")||e.target.classList.contains("toggletext"))return;choose(d)});
+en.append("rect");en.append("text");en.append("circle").attr("class","toggle").attr("r",9).on("click",(e,d)=>{e.stopPropagation();toggle(d)});en.append("text").attr("class","toggletext").on("click",(e,d)=>{e.stopPropagation();toggle(d)});
+let all=en.merge(sel).attr("transform",d=>`translate(${d.y},${d.x})`).classed("selected",d=>d===selected).classed("hit",d=>term&&d.data.name.toLowerCase().includes(term));
+all.select("rect").attr("x",0).attr("y",-20).attr("width",widthOf).attr("height",40).attr("fill",d=>colors[typeOf(d)].fill).attr("stroke",d=>colors[typeOf(d)].stroke);
+all.select("text:not(.toggletext)").attr("x",12).attr("y",4).text(d=>label(d.data.name)).attr("fill",d=>d.depth===0?"white":"#1b2b43");
+all.select(".toggle").attr("cx",d=>widthOf(d)-12).attr("fill","white").attr("stroke",d=>colors[typeOf(d)].stroke).style("display",d=>d.children||d._children?"":"none");
+all.select(".toggletext").attr("x",d=>widthOf(d)-12).text(d=>d.children?"−":d._children?"+":"").attr("fill",d=>colors[typeOf(d)].text).style("display",d=>d.children||d._children?"":"none");
+sel.exit().remove();
+let link=g.selectAll(".link").data(ls,d=>d.target.data.name+"-"+d.target.depth);
+link.enter().insert("path",".node").attr("class","link").merge(link).attr("stroke",d=>colors[typeOf(d.target)].stroke).attr("d",d=>`M${d.source.y+widthOf(d.source)},${d.source.x} C${d.source.y+widthOf(d.source)+80},${d.source.x} ${d.target.y-80},${d.target.x} ${d.target.y},${d.target.x}`);link.exit().remove();
+}
+function fit(){let b=g.node().getBBox();if(!b.width)return;let s=Math.min((w()-60)/b.width,(h()-60)/b.height,.88),x=(w()-b.width*s)/2-b.x*s,y=(h()-b.height*s)/2-b.y*s;svg.transition().duration(350).call(zoom.transform,d3.zoomIdentity.translate(x,y).scale(s))}
+function choose(d){selected=d;draw();let c=colors[typeOf(d)],children=d.children||d._children;document.getElementById("dlabel").textContent=d.depth?"Chapter topic · "+typeOf(d):"Chapter overview";document.getElementById("dtitle").textContent=d.data.name;let pill=document.getElementById("dpill");pill.textContent=d.depth?(children?"Topic and subtopics":"Key point"):"Chapter 4";pill.style.background=c.pill;pill.style.color=c.text;document.getElementById("dtext").textContent=d.data.description||"This is a supporting point in the chapter mind map.";let ul=document.getElementById("dlist");ul.replaceChildren();(children?.length?children.map(x=>x.data.name):["This is a key point in the chapter structure."]).forEach(t=>{let li=document.createElement("li");li.textContent=t;ul.appendChild(li)})}
+function toggle(d){if(d.children){d._children=d.children;d.children=null}else if(d._children){d.children=d._children;d._children=null}choose(d)}
+function expand(d){if(d._children){d.children=d._children;d._children=null}(d.children||[]).forEach(expand)}
+function collapse(d){if(d.children){d._children=d.children;d.children=null}(d._children||[]).forEach(collapse)}
+document.getElementById("zin").onclick=()=>svg.transition().call(zoom.scaleBy,1.25);document.getElementById("zout").onclick=()=>svg.transition().call(zoom.scaleBy,.8);document.getElementById("fit").onclick=fit;
+document.getElementById("expand").onclick=()=>{expand(root);draw();fit()};document.getElementById("collapse").onclick=()=>{collapse(root);if(root._children){root.children=root._children;root._children=null}draw();fit()};
+document.getElementById("search").addEventListener("input",e=>{term=e.target.value.trim().toLowerCase();if(term){let d=root.descendants().find(x=>x.data.name.toLowerCase().includes(term));if(d){let p=d.parent;while(p){if(p._children){p.children=p._children;p._children=null}p=p.parent}selected=d}}draw();if(term){let d=root.descendants().find(x=>x.data.name.toLowerCase().includes(term));if(d)choose(d)}});
+draw();choose(root);requestAnimationFrame(fit);window.addEventListener("resize",fit);
+</script></body></html>
