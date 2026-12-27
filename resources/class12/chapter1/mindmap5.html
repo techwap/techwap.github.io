@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 12 Business Studies | Organising</title><script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fb;color:#1b2b43;font-family:Arial, sans-serif}header{padding:24px 4%;background:linear-gradient(120deg,#173b68,#3867a5);color:white}header small{letter-spacing:2px;text-transform:uppercase}h1{margin:8px 0}header p{margin:0;color:#dbeafe}main{padding:18px 3%;max-width:1600px;margin:auto}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}button,input{padding:9px 12px;border:1px solid #d5deea;border-radius:9px;background:white;color:#263750;cursor:pointer}.search{margin-left:auto;min-width:190px;flex:1;max-width:290px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}.panel,.details{background:white;border:1px solid #e2e8f0;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #1e35500e}.ph{padding:13px 16px;border-bottom:1px solid #edf1f6;font-weight:bold;font-size:14px}#map{width:100%;height:calc(100vh - 230px);min-height:570px;display:block;background:radial-gradient(#dfe7f1 1px,transparent 1px) 0 0/22px 22px,#fbfcfe;cursor:grab}.link{fill:none;stroke-width:2.5;opacity:.75}.node rect{stroke-width:1.5;rx:8;filter:drop-shadow(0 3px 4px #26375018);cursor:pointer}.node text{font-size:12px;font-weight:bold;pointer-events:none}.node .toggle{fill:white;stroke-width:1.5;cursor:pointer}.node .toggletext{text-anchor:middle;dominant-baseline:central;font-size:12px;pointer-events:none}.node.selected rect{stroke:#17243a;stroke-width:3}.details{padding:19px;min-height:570px;display:flex;flex-direction:column}.label{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#738198;font-weight:bold}.details h2{font-size:20px;margin:10px 0}.pill{font-size:11px;font-weight:bold;padding:5px 10px;border-radius:20px;align-self:flex-start;margin-bottom:12px}.details p{font-size:14px;line-height:1.65;color:#536177}.details ul{padding-left:19px;color:#46566c;font-size:13px;line-height:1.7}.tip{margin-top:auto;padding:12px;border-radius:10px;background:#f1f5fb;color:#536177;font-size:12px;line-height:1.55}.legend{padding:11px 15px;border-top:1px solid #edf1f6;display:flex;gap:12px;flex-wrap:wrap;color:#617087;font-size:11px}.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.details{min-height:0}#map{height:65vh;min-height:450px}.search{margin:0;max-width:none;flex-basis:100%}}@media(max-width:520px){#map{height:62vh;min-height:400px}}
+</style></head><body>
+<header><small>Class 12 · CBSE Business Studies</small><h1>Organising</h1><p>Explore meaning, process, importance, organisation structure, formal and informal organisation, delegation and decentralisation.</p></header>
+<main><div class="tools"><button id="zin">＋ Zoom in</button><button id="zout">－ Zoom out</button><button id="fit">Fit map</button><button id="expand">Expand all</button><button id="collapse">Collapse all</button><input id="search" class="search" placeholder="Search a topic…" aria-label="Search"></div>
+<div class="layout"><section class="panel"><div class="ph">Interactive chapter mind map · Click a topic for details · Drag to move · Use + / − to expand</div><svg id="map"></svg><div class="legend"><span><i style="background:#dceafe"></i>Meaning</span><span><i style="background:#dcf5e8"></i>Process &amp; importance</span><span><i style="background:#fff0d8"></i>Structure</span><span><i style="background:#f0e6ff"></i>Organisation types</span><span><i style="background:#ffe4e8"></i>Delegation</span></div></section>
+<aside class="details" aria-live="polite"><div class="label" id="dl">Chapter overview</div><h2 id="dt">Organising</h2><span class="pill" id="dp" style="background:#e4efff;color:#244b78">Chapter</span><p id="dd">Organising is the process of identifying and grouping work, defining relationships and establishing authority so that people can work together to achieve organisational objectives.</p><ul id="du"><li>Select a topic in the map to read its explanation.</li><li>Expand branches to see supporting points.</li><li>Search to find a concept.</li></ul><div class="tip">Study tip: Connect each organising step to a growing business. Ask: What work must be done, who should do it, and who should report to whom?</div></aside></div></main>
+<script>
+const C={root:["#244b78","#173b68","#e4efff","#244b78"],meaning:["#dceafe","#79a5dc","#dceafe","#244b78"],process:["#dcf5e8","#78bd98","#dcf5e8","#226443"],structure:["#fff0d8","#dfb267","#fff0d8","#855515"],types:["#f0e6ff","#ad8bd9","#f0e6ff","#64418e"],delegation:["#ffe4e8","#df91a0","#ffe4e8","#8b3f51"]};
+const n=(name,desc,children=[],type=null)=>({name,desc,children,type});
+const data=n("Organising","Organising arranges people and work in a structured way. It identifies activities, groups related work, assigns duties and establishes authority and reporting relationships.",[
+n("Meaning and Concept","Organising is the process of arranging people and work so that organisational objectives can be achieved.",[
+n("Definition by Louis Allen","Identifying and grouping work, defining and delegating responsibility and authority, and establishing relationships for effective teamwork.",[
+n("Identifying and grouping work","Determine the activities required to achieve objectives and group related activities."),
+n("Defining and delegating responsibility and authority","Clarify each person's responsibility and provide the authority needed to perform the work."),
+n("Establishing relationships for effective teamwork","Create clear working relationships so employees can coordinate their efforts.")]),
+n("Definition by Theo Haimann","Organising involves defining and grouping activities and establishing authority relationships among them.",[
+n("Defining and grouping enterprise activities","Identify the activities required and group related tasks into jobs or departments."),
+n("Establishing authority relationships among activities","Clarify who has authority to guide, supervise and coordinate work.")]),
+n("Core Purpose","Organising turns plans into action by arranging resources and creating a structure for work.",[
+n("Translating plans into action","Convert plans into specific jobs, responsibilities and activities."),
+n("Optimal resource utilisation","Use human, financial and physical resources efficiently."),
+n("Creating organisational structure","Establish departments, reporting relationships and channels of authority.")])],"meaning"),
+n("Process of Organising","The process has four main steps: identifying and dividing work, departmentalisation, assignment of duties and establishing reporting relationships.",[
+n("Identification and division of work","The total work is divided into manageable activities and jobs to avoid duplication.",[
+n("Dividing work into manageable activities","Break the overall task into smaller activities that can be handled by individuals or teams."),
+n("Avoiding duplication and sharing burden","Clear division prevents repeated work and distributes workload.")]),
+n("Departmentalisation","Similar activities are grouped together to form departments.",[
+n("Grouping similar activities together","Place related tasks in one department to support specialisation and coordination."),
+n("Basis: function, territory and products","Common bases include business functions, geographical territories and product lines.")]),
+n("Assignment of duties","Specific jobs are assigned to employees according to their skills and abilities.",[
+n("Placing departments under individual charge","Place a manager or supervisor in charge of a department or unit."),
+n("Matching job nature with individual skills","Allocate duties to people whose knowledge and abilities suit the work.")]),
+n("Establishing reporting relationships","Establish who reports to whom and clarify authority and accountability.",[
+n("Defining who takes orders from whom","Employees should know who guides and supervises their work."),
+n("Establishing accountability and hierarchy","A clear chain of authority supports coordination and accountability.")])],"process"),
+n("Importance of Organising","Organising supports specialisation, clarifies relationships, improves resource use, helps an organisation adapt and supports growth.",[
+n("Benefits of specialisation through systematic job allocation","Dividing work according to skills allows employees to specialise and improve efficiency."),
+n("Clarity in working relationships and communication lines","Employees understand their roles, authority and reporting relationships."),
+n("Optimum utilisation of material, financial and human resources","Organising reduces waste and coordinates the use of resources."),
+n("Adaptation to changes in the dynamic business environment","A suitable structure helps an organisation respond to changes in markets, technology and competition."),
+n("Effective administration through clear job descriptions","Defined jobs and responsibilities make supervision and administration easier."),
+n("Development of personnel through effective delegation","Delegation gives employees opportunities to learn, take decisions and develop."),
+n("Expansion and growth by adding new job positions and territories","A clear structure makes it easier to add departments, roles, products or locations.")],"process"),
+n("Organisation Structure","Organisation structure is the framework within which managerial and operating tasks are performed. It specifies relationships and channels of authority.",[
+n("Concept and Framework","The structure provides a framework for management and operating tasks.",[
+n("Framework for management and operating tasks","Shows how work is divided, grouped and coordinated."),
+n("Specified in organisation chart","An organisation chart presents departments, positions and reporting relationships.")]),
+n("Span of Management","The number of subordinates a superior can effectively manage. It influences the number of management levels.",[
+n("Number of subordinates managed by a superior","The number of employees who report directly to one manager."),
+n("Determines levels of management","A narrow span may require more levels; a wider span may result in fewer levels.")]),
+n("Functional Structure","Jobs are grouped according to functions such as production, marketing, finance and human resources.",[
+n("Grouping similar jobs under functional departments","Employees performing similar activities work together."),
+n("Advantages: occupational specialisation and economies of scale","Specialisation improves expertise and grouping similar work can reduce costs."),
+n("Disadvantages: functional empires and inter-departmental conflicts","Departments may focus on their own goals, making coordination difficult."),
+n("Suitable for: firms with diversified functional activities","Useful where functional expertise and scale are important.")]),
+n("Divisional Structure","Activities are grouped into divisions, often based on products, with each division having its own functional departments.",[
+n("Grouping manpower on the basis of different product lines","Each product division is responsible for its product or product group."),
+n("Advantages: product specialisation and greater accountability","Managers focus on a product and performance can be measured division by division."),
+n("Disadvantages: departmental conflicts and increased costs","Separate resources and functions may be duplicated across divisions."),
+n("Suitable for: organisations producing a variety of products","Useful when a business has several distinct product lines.")])],"structure"),
+n("Formal and Informal Organisation","Formal organisation is deliberately designed by management. Informal organisation develops naturally through social interaction at work.",[
+n("Formal Organisation","A structure of authority relationships deliberately created by management.",[
+n("Designed by management to accomplish specific tasks","Roles, responsibilities and authority are intentionally established."),
+n("Features: defined job roles, procedures and scalar chain","It has clear responsibilities, formal communication channels and hierarchy."),
+n("Limitations: procedural delays and reduced recognition of creativity","Strict rules may slow decisions and overlook informal expertise.")]),
+n("Informal Organisation","A network of social relationships that arises spontaneously among people working together.",[
+n("Network of social relationships arising from interaction at work","Friendships and common interests create informal groups."),
+n("Features: spontaneous emergence and flexible structure","It is not deliberately designed and can change as relationships change."),
+n("Advantages: faster communication and social needs fulfilment","Informal networks can spread information quickly and provide support."),
+n("Disadvantages: rumours spread and resistance to change","Unofficial information may be inaccurate and group norms may oppose change.")])],"types"),
+n("Delegation","Delegation is the transfer of authority from a superior to a subordinate to perform assigned tasks. The superior remains ultimately accountable.",[
+n("Concept of downward transfer of authority","A manager assigns work and gives a subordinate the authority needed to carry it out.",[
+n("Authority: right to command and take action","The right to give orders, make decisions and use resources within defined limits.")]),
+n("Elements of Delegation","Delegation has three elements: authority, responsibility and accountability.",[
+n("Authority","The right to take decisions and direct others. It should match the responsibility assigned."),
+n("Responsibility","The obligation to perform the assigned task."),
+n("Accountability","The subordinate is answerable for the outcome; the superior remains ultimately accountable.")]),
+n("Importance","Delegation reduces managerial workload and supports employee development.",[
+n("Reduces workload and aids employee development","Managers can focus on important matters while employees gain experience and confidence.")])],"delegation"),
+n("Decentralisation","Decentralisation is the systematic delegation of authority throughout all levels of management. It distributes decision-making power across the organisation.",[
+n("Concept of systematic delegation throughout all levels","Decision-making authority is distributed across different levels and units."),
+n("Importance: quick decision-making and relief to top management","Local managers can respond faster while senior managers focus on strategic issues."),
+n("Comparison with Delegation","Delegation is authority assigned by a superior to a subordinate; decentralisation is a wider organisation-wide policy.",[
+n("Nature: optional policy versus necessary delegation","Delegation is inherent in assigning work through a hierarchy; decentralisation is a policy choice about how widely authority is distributed."),
+n("Scope: organisation-wide versus superior-subordinate relationship","Decentralisation has a wider scope across the organisation; delegation concerns a particular superior-subordinate relationship.")])],"delegation")
+]);
+const svg=d3.select("#map"),g=svg.append("g"),W=()=>document.querySelector("#map").clientWidth,H=()=>document.querySelector("#map").clientHeight;
+const zoom=d3.zoom().scaleExtent([.12,2.5]).on("zoom",e=>g.attr("transform",e.transform));svg.call(zoom);
+let root=d3.hierarchy(data),selected=root,term="";
+function typ(d){let x=d;while(x&&!x.data.type)x=x.parent;return x?.data.type||"root"}
+function bw(d){return Math.max(140,Math.min(290,Math.min(d.data.name.length,43)*7+30))}
+function short(s){return s.length>43?s.slice(0,42)+"…":s}
+function draw(){d3.tree().nodeSize([58,270])(root);let nodes=root.descendants(),links=root.links();
+let sel=g.selectAll(".node").data(nodes,d=>d.data.name+"-"+d.depth),en=sel.enter().append("g").attr("class","node").on("click",(e,d)=>{if(e.target.classList.contains("toggle")||e.target.classList.contains("toggletext"))return;choose(d)});
+en.append("rect");en.append("text");en.append("circle").attr("class","toggle").attr("r",9).on("click",(e,d)=>{e.stopPropagation();toggle(d)});en.append("text").attr("class","toggletext").on("click",(e,d)=>{e.stopPropagation();toggle(d)});
+let all=en.merge(sel).attr("transform",d=>`translate(${d.y},${d.x})`).classed("selected",d=>d===selected).classed("hit",d=>term&&d.data.name.toLowerCase().includes(term));
+all.select("rect").attr("y",-20).attr("width",bw).attr("height",40).attr("fill",d=>C[typ(d)][0]).attr("stroke",d=>C[typ(d)][1]);
+all.select("text:not(.toggletext)").attr("x",12).attr("y",4).text(d=>short(d.data.name)).attr("fill",d=>d.depth===0?"white":"#1b2b43");
+all.select(".toggle").attr("cx",d=>bw(d)-12).attr("fill","white").attr("stroke",d=>C[typ(d)][1]).style("display",d=>d.children||d._children?"":"none");
+all.select(".toggletext").attr("x",d=>bw(d)-12).text(d=>d.children?"−":d._children?"+":"").attr("fill",d=>C[typ(d)][3]).style("display",d=>d.children||d._children?"":"none");sel.exit().remove();
+let l=g.selectAll(".link").data(links,d=>d.target.data.name+"-"+d.target.depth);l.enter().insert("path",".node").attr("class","link").merge(l).attr("stroke",d=>C[typ(d.target)][1]).attr("d",d=>`M${d.source.y+bw(d.source)},${d.source.x} C${d.source.y+bw(d.source)+80},${d.source.x} ${d.target.y-80},${d.target.x} ${d.target.y}`);l.exit().remove()}
+function fit(){let b=g.node().getBBox();if(!b.width)return;let s=Math.min((W()-60)/b.width,(H()-60)/b.height,.88),x=(W()-b.width*s)/2-b.x*s,y=(H()-b.height*s)/2-b.y*s;svg.transition().duration(350).call(zoom.transform,d3.zoomIdentity.translate(x,y).scale(s))}
+function choose(d){selected=d;draw();let c=C[typ(d)],kids=d.children||d._children;document.querySelector("#dl").textContent=d.depth?"Chapter topic · "+typ(d):"Chapter overview";document.querySelector("#dt").textContent=d.data.name;let p=document.querySelector("#dp");p.textContent=d.depth?(kids?"Topic and subtopics":"Key point"):"Organising";p.style.background=c[2];p.style.color=c[3];document.querySelector("#dd").textContent=d.data.desc||"Supporting point in the chapter mind map.";let ul=document.querySelector("#du");ul.replaceChildren();(kids?.length?kids.map(x=>x.data.name):["This is a key point in the chapter structure."]).forEach(t=>{let li=document.createElement("li");li.textContent=t;ul.append(li)})}
+function toggle(d){if(d.children){d._children=d.children;d.children=null}else if(d._children){d.children=d._children;d._children=null}choose(d)}
+function expand(d){if(d._children){d.children=d._children;d._children=null}(d.children||[]).forEach(expand)}
+function collapse(d){if(d.children){d._children=d.children;d.children=null}(d._children||[]).forEach(collapse)}
+document.querySelector("#zin").onclick=()=>svg.transition().call(zoom.scaleBy,1.25);document.querySelector("#zout").onclick=()=>svg.transition().call(zoom.scaleBy,.8);document.querySelector("#fit").onclick=fit;
+document.querySelector("#expand").onclick=()=>{expand(root);draw();fit()};document.querySelector("#collapse").onclick=()=>{collapse(root);if(root._children){root.children=root._children;root._children=null}draw();fit()};
+document.querySelector("#search").addEventListener("input",e=>{term=e.target.value.trim().toLowerCase();let found=term?root.descendants().find(x=>x.data.name.toLowerCase().includes(term)):null;if(found){let p=found.parent;while(p){if(p._children){p.children=p._children;p._children=null}p=p.parent}selected=found}draw();if(found)choose(found)});
+draw();choose(root);requestAnimationFrame(fit);window.addEventListener("resize",fit);
+</script></body></html>
