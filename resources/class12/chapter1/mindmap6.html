@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Class 12 Business Studies | Chapter 6 Staffing Mind Map</title>
+<style>
+:root{--bg:#f4f7fb;--ink:#203047;--blue:#dceafe;--green:#dcf5e8;--gold:#fff0d8;--purple:#f0e6ff}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(120deg,#183b68,#4679b8);color:white;padding:24px 4%}
+header small{letter-spacing:2px;text-transform:uppercase}h1{margin:8px 0 5px}header p{margin:0;color:#e2edff}
+main{max-width:1500px;margin:auto;padding:18px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+button,input{border:1px solid #d6dfeb;border-radius:9px;background:#fff;padding:9px 13px;color:#263750;cursor:pointer}
+input{margin-left:auto;min-width:210px;flex:1;max-width:320px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px}
+.panel,.info{background:#fff;border:1px solid #e0e7f0;border-radius:14px;overflow:hidden;box-shadow:0 8px 24px #183b6810}
+.panelhead{padding:13px 16px;border-bottom:1px solid #edf1f6;font-weight:bold;font-size:14px}
+#map{display:block;width:100%;height:calc(100vh - 225px);min-height:560px;background:radial-gradient(#dfe7f1 1px,transparent 1px) 0 0/22px 22px,#fbfcfe;cursor:grab}
+.info{padding:20px;min-height:560px}.eyebrow{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#7a879a;font-weight:bold}
+.info h2{font-size:20px;margin:12px 0}.tag{display:inline-block;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold;margin-bottom:12px}
+.info p,.info li{font-size:13px;line-height:1.65;color:#526176}.info ul{padding-left:18px}
+.tip{background:#f1f5fb;border-radius:10px;padding:12px;font-size:12px;line-height:1.55;color:#536177;margin-top:22px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:11px 15px;border-top:1px solid #edf1f6;font-size:11px;color:#617087}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.node rect{stroke-width:1.5;rx:8;filter:drop-shadow(0 3px 4px #26375018);cursor:pointer}.node text{font-size:12px;font-weight:bold;pointer-events:none}.node .toggle{fill:white;cursor:pointer}.node .symbol{font-size:12px;text-anchor:middle;dominant-baseline:central;pointer-events:none}.node.active rect{stroke:#17243a;stroke-width:3}
+.link{fill:none;stroke-width:2.4;opacity:.8}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.info{min-height:0}#map{height:65vh;min-height:440px}input{margin-left:0;max-width:none;flex-basis:100%}}
+</style></head>
+<body>
+<header><small>Class 12 · CBSE Business Studies</small><h1>Chapter 6: Staffing</h1><p>Explore the chapter through an interactive, expandable mind map.</p></header>
+<main>
+<div class="toolbar">
+<button id="in">＋ Zoom in</button><button id="out">－ Zoom out</button><button id="fit">Fit map</button><button id="expand">Expand all</button><button id="fold">Collapse all</button><input id="search" placeholder="Search a topic…" aria-label="Search topics">
+</div>
+<div class="grid">
+<section class="panel"><div class="panelhead">Select a topic for details · Use + / − to expand branches · Drag the map to move</div><svg id="map" role="img" aria-label="Interactive Staffing chapter mind map"></svg><div class="legend"><span><i style="background:#dceafe"></i>Staffing basics</span><span><i style="background:#dcf5e8"></i>HRM &amp; recruitment</span><span><i style="background:#fff0d8"></i>Selection</span><span><i style="background:#f0e6ff"></i>Training &amp; development</span></div></section>
+<aside class="info" aria-live="polite"><div class="eyebrow" id="level">Chapter overview</div><h2 id="heading">Staffing</h2><span class="tag" id="tag" style="background:#dceafe;color:#244b78">Chapter</span><p id="description">Staffing is the managerial function of filling and keeping filled the positions in an organisation structure. It ensures that the right people are placed in the right jobs.</p><ul id="points"><li>Select a topic in the map to read more.</li><li>Expand branches to explore supporting concepts.</li></ul><div class="tip">Study tip: Think of a business opening a new branch. It must estimate how many employees it needs, recruit applicants, select suitable people, place them and help them develop.</div></aside>
+</div></main>
+<script>
+const colours={root:['#244b78','#173b68','#fff','#fff'],basics:['#dceafe','#79a5dc','#dceafe','#244b78'],hrm:['#dcf5e8','#78bd98','#dcf5e8','#226443'],selection:['#fff0d8','#dfb267','#fff0d8','#855515'],training:['#f0e6ff','#ad8bd9','#f0e6ff','#64418e']};
+const n=(name,desc,children=[],type='')=>({name,desc,children,type});
+const data=n('Staffing and Human Resource Management','Staffing is the managerial function of filling and keeping filled the positions in an organisation structure. It involves finding, selecting, placing and developing people so the organisation has the right employees for its work.',[
+n('Concept and Importance of Staffing','Staffing means filling and keeping filled the positions in the organisation structure. Its core goal is to put the right person in the right job.',[
+n('Definition','Filling and keeping filled organisational positions.'),
+n('Core Goal','Putting the right person in the right job.'),
+n('Benefits to Organisation','Staffing supports continuity, efficient use of people and employee development.',[
+n('Discovers and obtains competent personnel','Helps the organisation find people with the knowledge, skills and abilities required for different jobs.'),
+n('Higher performance through proper job placement','Matching a person’s abilities with job requirements can improve performance.'),
+n('Continuous survival and growth via succession planning','Ensures capable people are available for present and future roles.'),
+n('Optimum human resource utilisation preventing overmanning','Helps maintain an appropriate workforce and avoid unnecessary staffing costs.'),
+n('Improves job satisfaction and employee morale','Suitable placement and development can make employees more confident and satisfied.')])],'basics'),
+n('Human Resource Management','HRM is a wider function concerned with managing people at work. It includes staffing as well as employee welfare, development and employment relations.',[
+n('Evolution from labour welfare and personnel management','HRM developed from earlier approaches focused on employee welfare and personnel administration.'),
+n('Dual role as both a line and staff activity','It advises managers on people-related matters and supports operating activities.'),
+n('Specialised Duties','HRM performs a range of employee-related functions.',[
+n('Recruitment and job analysis','Identifying job requirements and attracting suitable applicants.'),
+n('Developing compensation and incentive plans','Designing fair pay, rewards and incentives.'),
+n('Training and employee development','Improving employee knowledge, skills and capabilities.'),
+n('Maintaining labour relations and union management','Managing relationships with employees and their representatives.'),
+n('Handling grievances and complaints','Providing processes to address employee concerns.'),
+n('Providing social security and employee welfare','Supporting employee safety, welfare and social security.'),
+n('Defending company in labour and legal matters','Helping the organisation respond to employment-related legal requirements.')])],'hrm'),
+n('Staffing Process Stages','The staffing process begins with estimating workforce requirements and continues through recruitment, selection, placement, training, appraisal, promotion and compensation.',[
+n('Estimating Manpower Requirements','Assess the number and types of employees needed.',[
+n('Workload analysis','Estimate staff requirements based on the amount and nature of work.'),
+n('Workforce analysis','Review existing employees, skills and available workforce.')]),
+n('Recruitment','The process of searching for prospective employees and encouraging them to apply.'),
+n('Selection','Choosing the most suitable candidate from the applicants.'),
+n('Placement and Orientation','Placement assigns the selected employee to a job; orientation introduces the employee to the organisation.',[
+n('Orientation','Familiarising the employee with rules, policies, colleagues and workplace expectations.'),
+n('Placement','Assigning the selected person to the appropriate job.')]),
+n('Training and Development','Improve employees’ current job skills and prepare them for future responsibilities.'),
+n('Performance Appraisal','Evaluate an employee’s actual performance against established standards.'),
+n('Promotion and Career Planning','Support vertical movement and future career growth.'),
+n('Compensation','Provide wages, salary and other benefits for work performed.')],'hrm'),
+n('Sources of Recruitment','Recruitment sources are broadly classified into internal sources, which draw from existing employees, and external sources, which attract applicants from outside the organisation.',[
+n('Internal Sources','Filling vacancies from within the organisation.',[
+n('Transfers','Horizontal movement of employees to another job at a similar level.'),
+n('Promotions','Vertical movement to a higher position with greater responsibility.'),
+n('Internal movement / employee referrals','Existing employees may be considered for vacancies or recommend suitable candidates.')]),
+n('External Sources','Attracting candidates from outside the organisation.',[
+n('Direct Recruitment','A vacancy notice invites candidates to apply directly.'),
+n('Casual Callers','Unsolicited applications may be kept in a database for future vacancies.'),
+n('Advertisement','Vacancies are publicised in newspapers and professional journals.'),
+n('Employment Exchange','Government-run service that helps connect job seekers and employers.'),
+n('Placement Agencies and Management Consultants','Specialist agencies help identify and recommend candidates.'),
+n('Campus Recruitment','Employers recruit students and recent graduates from educational institutes.'),
+n('Recommendations','Current employees refer people they believe may suit a vacancy.'),
+n('Labour Contractors','May supply workers for short-notice or labour-intensive needs.'),
+n('Television and Web Publishing','Broadcast advertisements and online job portals reach potential applicants.'),
+n('MNCs and Internships','Multinational companies may recruit from broad talent pools; internships provide workplace exposure.')])],'hrm'),
+n('Selection Process and Tests','Selection is the process of choosing the most suitable candidate. It uses a sequence of screening and assessment steps.',[
+n('Steps in Selection','A typical sequence moves from preliminary screening to final appointment.',[
+n('Preliminary Screening','Remove applicants who do not meet essential job requirements.'),
+n('Selection Tests','Assess abilities, aptitude, personality or job-related skills.'),
+n('Employment Interview','Ask questions to assess suitability and clarify information.'),
+n('Reference and Background Checks','Verify information and seek relevant references.'),
+n('Selection Decision','Compare the evidence gathered and identify the most suitable applicant.'),
+n('Medical Examination','Where relevant, assess fitness for the requirements of the job.'),
+n('Job Offer','Offer the selected candidate the position and communicate its terms.'),
+n('Contract of Employment','Complete required employment documentation and formalities.')]),
+n('Types of Employment Tests','Different tests assess different aspects of a candidate’s suitability.',[
+n('Intelligence Tests','Assess general mental ability, reasoning and learning capacity.'),
+n('Aptitude Tests','Measure potential to learn or develop skills in a particular area.'),
+n('Personality Tests','Explore personality traits, emotions and behavioural tendencies.'),
+n('Trade Tests','Measure existing job-related skills and proficiency.'),
+n('Interest Tests','Identify a person’s preferences and interests in different types of work.')])],'selection'),
+n('Training and Development Methods','Training improves skills for the present job. Development prepares employees for broader responsibilities and future roles.',[
+n('Training, Education and Development','Training is job-focused, education builds broader knowledge, and development prepares employees for future responsibilities.'),
+n('On-the-Job Methods','Employees learn while performing actual work, often with guidance from experienced colleagues.',[
+n('Apprenticeship Training','Trainees learn a trade or skill through guided practical experience.'),
+n('Coaching','A supervisor gives ongoing guidance, feedback and instruction.'),
+n('Internship Training','Students gain workplace experience alongside academic learning.'),
+n('Job Rotation','Employees move between roles to gain wider experience and understand different functions.')]),
+n('Off-the-Job Methods','Employees learn away from their regular workplace through structured instruction or simulations.',[
+n('Classroom Lectures and Conferences','Formal sessions communicate concepts, knowledge and ideas to groups.'),
+n('Films','Videos demonstrate processes and techniques visually.'),
+n('Case Study','Employees analyse a business situation and recommend solutions.'),
+n('Computer Modelling','Simulations allow learners to practise decisions in a controlled setting.'),
+n('Vestibule Training','Employees practise on equipment and in conditions similar to the actual workplace.'),
+n('Programmed Instruction','Learners progress through structured material with feedback at each stage.')])],'training')
+]);
+const svg=document.querySelector('#map'),NS='http://www.w3.org/2000/svg';let scale=1,offset={x:30,y:30},selected=data,collapsed=new Set();
+function el(tag,attrs={},parent=svg){let x=document.createElementNS(NS,tag);Object.entries(attrs).forEach(([k,v])=>x.setAttribute(k,v));parent.appendChild(x);return x}
+function flat(){let a=[];function walk(d,depth=0,parent=null){let o={d,depth,parent};a.push(o);if(!collapsed.has(d))d.children.forEach(c=>walk(c,depth+1,o))}walk(data);return a}
+function render(){svg.innerHTML='';let nodes=flat(),maxDepth=Math.max(...nodes.map(x=>x.depth)),levels=Array.from({length:maxDepth+1},()=>[]);nodes.forEach(x=>levels[x.depth].push(x));let H=Math.max(570,nodes.length*9),gap=H/(nodes.length+1),pos=new Map();nodes.forEach((x,i)=>{let y=(i+1)*gap;pos.set(x,{x:30+x.depth*255,y})});
+nodes.forEach(x=>{if(!x.parent)return;let a=pos.get(x.parent),b=pos.get(x),w=175;el('path',{d:`M${a.x+w},${a.y} C${a.x+w+70},${a.y} ${b.x-70},${b.y} ${b.x},${b.y}`,class:'link',stroke:colours[x.d.type||x.parent.d.type||'root'][1]})});
+nodes.forEach(x=>{let p=pos.get(x),type=x.d.type||x.parent?.d.type||'root',c=colours[type],w=Math.max(170,Math.min(235,x.d.name.length*7+35)),g=el('g',{class:'node'+(x.d===selected?' active':'') ,transform:`translate(${p.x},${p.y})`});el('rect',{x:0,y:-18,width:w,height:36,fill:c[0],stroke:c[1]},g);let t=el('text',{x:10,y:4,fill:c[3]},g);t.textContent=x.d.name.length>31?x.d.name.slice(0,29)+'…':x.d.name;g.addEventListener('click',()=>{selected=x.d;show();render()});if(x.d.children.length){el('circle',{cx:w-14,cy:0,r:9,class:'toggle',stroke:c[1]},g);let s=el('text',{x:w-14,y:1,class:'symbol',fill:c[3]},g);s.textContent=collapsed.has(x.d)?'+':'−';g.addEventListener('dblclick',e=>{e.stopPropagation();collapsed.has(x.d)?collapsed.delete(x.d):collapsed.add(x.d);render()})}});let bounds=svg.getBoundingClientRect();svg.setAttribute('viewBox',`0 0 ${Math.max(bounds.width,30+maxDepth*255+270)} ${H}`);svg.style.height='calc(100vh - 225px)';svg.style.minHeight='560px';svg.style.overflow='auto';}
+function show(){let type=selected.type||'root',c=colours[type];document.querySelector('#level').textContent=selected===data?'Chapter overview':'Chapter topic';document.querySelector('#heading').textContent=selected.name;let tag=document.querySelector('#tag');tag.textContent=selected.children.length?'Topic and subtopics':'Key point';tag.style.background=c[2];tag.style.color=c[3];document.querySelector('#description').textContent=selected.desc;let ul=document.querySelector('#points');ul.innerHTML='';(selected.children.length?selected.children.map(x=>x.name):['This is a supporting point in the chapter structure.']).forEach(v=>{let li=document.createElement('li');li.textContent=v;ul.appendChild(li)})}
+document.querySelector('#expand').onclick=()=>{collapsed.clear();render()};document.querySelector('#fold').onclick=()=>{data.children.forEach(x=>collapsed.add(x));render()};document.querySelector('#fit').onclick=()=>{svg.scrollTo({left:0,top:0,behavior:'smooth'})};document.querySelector('#in').onclick=()=>svg.style.zoom=String(Math.min(2,(parseFloat(svg.style.zoom)||1)*1.15));document.querySelector('#out').onclick=()=>svg.style.zoom=String(Math.max(.5,(parseFloat(svg.style.zoom)||1)/1.15));
+document.querySelector('#search').addEventListener('input',e=>{let q=e.target.value.toLowerCase().trim();if(!q){render();return}function find(d){if(d.name.toLowerCase().includes(q))return d;for(let c of d.children){let f=find(c);if(f)return f}return null}let f=find(data);if(f){let p=f;while(p){collapsed.delete(p);p=parentOf(data,p)}selected=f;render();show()}});
+function parentOf(root,target){for(let c of root.children){if(c===target)return root;let p=parentOf(c,target);if(p)return p}return null}
+let down=false,last={x:0,y:0};svg.addEventListener('mousedown',e=>{down=true;last={x:e.clientX,y:e.clientY}});window.addEventListener('mouseup',()=>down=false);svg.addEventListener('mousemove',e=>{if(down){svg.scrollLeft-=e.clientX-last.x;svg.scrollTop-=e.clientY-last.y;last={x:e.clientX,y:e.clientY}}});
+render();show();
+</script></body></html>
